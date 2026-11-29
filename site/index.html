@@ -31,6 +31,7 @@ body.ornek-loading>#boot-status{display:none!important}
 .ornek-start-choice:hover,.ornek-start-choice[aria-pressed="true"]{border-color:#997bea!important;background:#f4efff!important}
 .ornek-start-choice strong{font-size:16px;font-weight:750;line-height:1.35}
 .ornek-start-choice small{font-size:12px;color:#867d9a}
+.ornek-start-state[hidden]{display:none}
 .ornek-start-state{margin:31px 0 0;max-width:620px;font-size:13px;line-height:1.6;color:#746783;display:flex;gap:12px;align-items:center}
 .ornek-start-indicator{display:inline-block;flex:none;width:17px;height:17px;border:2px solid #cfc4ed;border-top-color:#7955d6;border-radius:50%;animation:ornek-early-spin .9s linear infinite}
 @keyframes ornek-early-spin{to{transform:rotate(360deg)}}
@@ -74,7 +75,7 @@ body.ornek-loading>#boot-status{display:none!important}
       <button class="ornek-start-choice" type="button" data-start-subject="profile" onclick="ornekStartupSelect('profile')"><strong>Математика</strong><small>121 нұсқа</small></button>
       <button class="ornek-start-choice" type="button" data-start-subject="physics" onclick="ornekStartupSelect('physics')"><strong>Физика</strong><small>50 нұсқа</small></button>
     </div>
-    <p class="ornek-start-state" role="status" aria-live="polite"><span class="ornek-start-indicator" aria-hidden="true"></span><span id="ornek-start-progress">Оқу материалдары жүктелуде…</span></p>
+    <p class="ornek-start-state" hidden role="status" aria-live="polite"><span class="ornek-start-indicator" aria-hidden="true"></span><span id="ornek-start-progress">Оқу материалдары жүктелуде…</span></p>
     <button class="ornek-start-retry" type="button" onclick="window.location.reload()">Қайта жүктеу</button>
   </div>
 </section>
@@ -84,7 +85,10 @@ window.ornekStartupSelect=function(subject){
   if(typeof loadFullSite==='function')loadFullSite();
   document.querySelectorAll('[data-start-subject]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-start-subject')===subject))});
   var target=document.getElementById('ornek-start-progress');
-  if(target)target.textContent='Пән таңдалды. Материалдар жүктелгеннен кейін автоматты түрде ашылады…';
+  if(target){
+    target.parentElement.hidden=false;
+    target.textContent='Пән ашылып жатыр…';
+  }
   if(window.ornekStartupReady && typeof window.openSubject==='function')window.openSubject(subject);
 };
 </script>
@@ -147,7 +151,7 @@ window.ornekStartupSelect=function(subject){
 <script src="holo-logo.js?v=1" defer></script>
 <script src="supabase.js" defer></script>
 <script src="email-auth.js" defer></script>
-<script src="boot.js?v=fast-start-v4" defer></script>
+<script src="boot.js?v=fast-start-v5" defer></script>
 <script defer src="ornek-privacy.js"></script>
 <script defer src="motivation-loop.js?v=3"></script>
 <script defer src="sidebar-click.js?v=3"></script>

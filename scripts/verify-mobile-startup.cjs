@@ -37,9 +37,12 @@ async function waitServer(){
    if(visible){
     const box=await startup.boundingBox();
     assert(box&&box.x>=-1&&box.width<=395&&box.height>=700,'Mobile splash is clipped outside viewport');
-    assert(await page.locator('#ornek-start-progress').isVisible(),'Startup status must be visible');
+    assert(!await page.locator('#ornek-start-progress').isVisible(),'Homepage must open without a loading indicator');
     assert(!await page.locator('#boot-status').isVisible(),'Old clipped loading modal must be hidden');
-    if(queuedSubject)await page.locator('[data-start-subject="'+queuedSubject+'"]').click();
+    if(queuedSubject){
+      await page.locator('[data-start-subject="'+queuedSubject+'"]').click();
+      assert(!/%/.test(await page.locator('#ornek-start-progress').textContent()||''),'Loading status must omit the percentage');
+    }
    }
    try{await page.waitForFunction(selected=>{
      const b=document.body;

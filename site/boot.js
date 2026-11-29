@@ -7,7 +7,10 @@ function ornekHandleStartupFailure(error){
    splash.dataset.error='true';
    splash.setAttribute('aria-busy','false');
    const status=document.getElementById('ornek-start-progress');
-   if(status)status.textContent='Жүктелу қатесі. Интернетті тексеріп, «Қайта жүктеу» батырмасын бас.';
+   if(status){
+     status.parentElement.hidden=false;
+     status.textContent='Жүктелу қатесі. Интернетті тексеріп, «Қайта жүктеу» батырмасын бас.';
+   }
  }
  const status=document.getElementById('boot-status');
  if(status&&!window.ornekStartupReady){
@@ -48,15 +51,7 @@ for(const [index,sources] of batches.entries()){
 document.head.append(preloads);
 function bootDeadline(promise,ms){let timer;return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('network startup timed out')),ms)})]).finally(()=>clearTimeout(timer))}
 const startupPanel=document.getElementById('ornek-startup');
-const startupLabel=document.getElementById('ornek-start-progress');
 let coreReady=false;
-function startupProgress(loaded){
- if(!startupLabel||coreReady)return;
- const percent=Math.min(99,Math.round(loaded/scripts.length*100));
- startupLabel.textContent='Пәндер мен сұрақтар дайындалып жатыр · '+percent+'%';
- if(window.ornekStartupRequestedSubject)
-   startupLabel.textContent+=' · Таңдаған пәнің жүктелгенде ашылады';
-}
 function startupReveal(){
  if(coreReady)return;
  const readyPage=document.getElementById('welcome');
@@ -82,21 +77,16 @@ window.ornekLocal={getItem:k=>localStorage.getItem((keys.includes(k)?prefix:'')+
 if(user){try{await bootDeadline(flush(),5000);const r=await bootDeadline(ornekApi('/api/state',{cache:'no-store'}),5000);if(!r.ok)throw Error();const {state}=await r.json();for(const k of keys)if(!(k in pending)){if(typeof state[k]==='string')localStorage.setItem(prefix+k,state[k]);else localStorage.removeItem(prefix+k)}}catch{ornekAccount.syncError=true}}
 window.addEventListener('online',flush);
 
-let loaded=0;
 for(const sources of batches){
  const fragment=document.createDocumentFragment();
  const jobs=sources.map(src=>new Promise((resolve,reject)=>{
   const script=document.createElement('script');
   script.async=false;
   script.src=assetUrl(src);
-  script.onload=()=>{
-   startupProgress(++loaded);
-   resolve();
-  };
+  script.onload=()=>resolve();
   script.onerror=()=>{
    if(!optionalScripts.has(src)){reject(Error('Asset failed: '+src));return;}
    console.warn('Örnek optional script unavailable',src);
-   startupProgress(++loaded);
    resolve();
   };
   fragment.append(script);
