@@ -4,10 +4,6 @@ const editorialWelcomeBase=renderWelcome;
 renderWelcome=function(){
  editorialWelcomeBase();
  const root=document.getElementById('welcome');if(!root)return;
- const heading=root.querySelector('.arch-hero h1');
- if(heading)heading.innerHTML='Болашағыңды<br><em>біліміңмен</em><br>өрнекте.';
- const intro=root.querySelector('.arch-hero-copy>p');
- if(intro)intro.innerHTML='ҰБТ-ға дайындықты түсінікті қадамдарға бөл. <br>Есеп шығар. Мәтінді талда. Нәтижеңді көр.';
  const how=root.querySelector('#arch-how');
  if(how&&!root.querySelector('.ornek-method'))how.insertAdjacentHTML('beforebegin',`<section class="ornek-method" aria-labelledby="method-heading"><div><h2 id="method-heading">Жауапты табудан<br>түсінуге дейін.</h2><p>Дайындықтың әр бөлігі бір-бірімен байланысты. Бүгін үйренгенің ертеңгі сенімділігіңе айналады.</p></div><ol><li><b>01</b> Өз деңгейіңнен баста<span>Тақырып пен A, B, C деңгейін таңда. Қысқа жаттығумен біліміңді тексер.</span></li><li><b>02</b> Қатеңнің себебін түсін<span>Жауаптың түсіндірмесін оқы. Қиын тапсырманы сақтап, қайта орында.</span></li><li><b>03</b> Ілгерілеуіңді бақыла<span>Күндік мақсат, тест тарихы және тақырып бойынша нәтиже — жеке оқу кеңістігіңде.</span></li></ol></section>`);
  const foot=root.querySelector('.arch-footer');

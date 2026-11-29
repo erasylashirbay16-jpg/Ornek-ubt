@@ -1,0 +1,157 @@
+/* Hallmark · built: Örnek · theme: brand · redesign: restyle · hero: split practice desk */
+/* Critique · Give the sample question the full right column and keep the test action distinct from the subject shortcuts. */
+:root {
+  --landing-paper: #fefcff;
+  --landing-lilac: #f2edfc;
+  --landing-wash: #f9f6ff;
+  --landing-line: #ddd3ef;
+  --landing-ink: #24193b;
+  --landing-muted: #5f5472;
+  --landing-accent: #5c35b3;
+  --landing-focus: #6b3dd1;
+  --landing-heading: Onest, "Qadam Sans", sans-serif;
+}
+
+html:has(body.on-welcome),
+body.on-welcome {
+  overflow-x: clip;
+}
+
+body.on-welcome #welcome .arch-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: stretch;
+  background: var(--landing-lilac) !important;
+  border: 1px solid var(--landing-line);
+  box-shadow: none !important;
+  padding: clamp(24px, 4vw, 56px) !important;
+}
+
+body.on-welcome #welcome .arch-hero::before,
+body.on-welcome #welcome .arch-hero::after,
+#welcome .arch-example .ob-demo-decoration,
+#welcome .ob-quick-label {
+  display: none;
+}
+
+#welcome .arch-hero-copy {
+  align-self: center;
+  min-width: 0;
+}
+
+body.on-welcome #welcome .arch-hero h1 {
+  max-width: 12ch;
+  margin: 0 0 16px !important;
+  color: var(--landing-ink) !important;
+  font-family: var(--landing-heading) !important;
+  font-size: clamp(36px, 4.8vw, 68px) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.035em !important;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+body.on-welcome #welcome .arch-hero-copy > p {
+  max-width: 36ch;
+  color: var(--landing-muted) !important;
+  font-size: clamp(16px, 1.5vw, 18px) !important;
+}
+
+body.on-welcome #welcome .arch-cta {
+  min-height: 44px;
+  background: var(--landing-accent) !important;
+  color: var(--landing-paper) !important;
+}
+
+body.on-welcome #welcome .arch-cta:active,
+#welcome .arch-demo-options button:active {
+  transform: translateY(1px);
+}
+
+#welcome .learning-sample-link {
+  color: var(--landing-accent);
+  text-underline-offset: .22em;
+}
+
+#welcome .arch-benefits {
+  color: var(--landing-muted);
+}
+
+body.on-welcome #welcome .arch-hero-copy .ob-quick-launch {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+#welcome .ob-quick-buttons button {
+  min-height: 44px;
+}
+
+body.on-welcome #welcome .arch-hero .arch-example {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(20px, 3vw, 36px) !important;
+  border: 1px solid var(--landing-line);
+  border-radius: 16px;
+  background: var(--landing-paper) !important;
+  color: var(--landing-ink);
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#welcome .arch-example-top {
+  color: var(--landing-accent);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+#welcome .arch-example h2 {
+  margin: 16px 0 24px;
+  color: var(--landing-ink);
+  font-size: clamp(19px, 2.1vw, 27px);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+#welcome .arch-demo-options button:not(.correct, .incorrect) {
+  background: var(--landing-wash);
+  color: var(--landing-ink);
+  border-color: var(--landing-line);
+}
+
+#welcome .arch-demo-options button:is(.correct, .incorrect) {
+  border-width: 2px;
+}
+
+#welcome #arch-demo-feedback {
+  min-height: 3em;
+  color: var(--landing-muted);
+  font-size: .875rem;
+}
+
+#welcome .arch-category {
+  color: var(--landing-muted);
+  font-size: .875rem;
+  letter-spacing: normal;
+}
+
+body.on-welcome #welcome :is(a, button, select, summary, textarea, input):focus-visible {
+  outline: 3px solid var(--landing-focus) !important;
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  body.on-welcome #welcome .arch-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.on-welcome #welcome .arch-hero,
+  body.on-welcome #welcome .arch-hero *,
+  body.on-welcome #welcome .arch-subject {
+    animation: none !important;
+    transition: none !important;
+  }
+}
