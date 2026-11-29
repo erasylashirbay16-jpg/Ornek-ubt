@@ -32,14 +32,20 @@ for(const src of scripts){
 }
 if(batch.length)batches.push(batch);
 
-// Fetch the first dependency group while account discovery runs.
-for(const src of batches[0]){
- const preload=document.createElement('link');
- preload.rel='preload';
- preload.as='script';
- preload.href=assetUrl(src);
- document.head.append(preload);
+// Download across batch boundaries while account discovery runs.
+// Only execution waits for compressed banks to finish decoding.
+const preloads=document.createDocumentFragment();
+for(const [index,sources] of batches.entries()){
+ for(const src of sources){
+  const preload=document.createElement('link');
+  preload.rel='preload';
+  preload.as='script';
+  preload.href=assetUrl(src);
+  if(index>0)preload.fetchPriority='low';
+  preloads.append(preload);
+ }
 }
+document.head.append(preloads);
 function bootDeadline(promise,ms){let timer;return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('network startup timed out')),ms)})]).finally(()=>clearTimeout(timer))}
 const startupPanel=document.getElementById('ornek-startup');
 const startupLabel=document.getElementById('ornek-start-progress');

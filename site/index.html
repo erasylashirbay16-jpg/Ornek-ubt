@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="ornek.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="phone-auth.css?v=20261111" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="architecture.css?v=4" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="ornek-privacy.css">
+<link rel="stylesheet" href="ornek-privacy.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="editorial.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="visual-refresh.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="typography-v3.css" media="print" onload="this.media='all'">
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="landing-guide.css?v=1" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="learning-path.css?v=1" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="exam-interactions.css?v=20261113-exam-interactions-v1" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="landing-refresh.css">
+<link rel="stylesheet" href="landing-refresh.css" media="print" onload="this.media='all'">
 <style>
 
 /* Mobile-first startup screen: always visible before all question-bank scripts execute. */
@@ -101,7 +101,7 @@ body.ornek-loading>#boot-status{display:none!important}
   <div class="ornek-start-bar"><div class="ornek-start-mark"><span class="ornek-start-symbol" aria-hidden="true">Ö</span><span>Örnek</span></div><span class="ornek-start-suffix">ҰБТ-ға дайындық платформасы</span></div>
   <div class="ornek-start-inner">
     <p class="ornek-start-kicker">ҚАЗАҚСТАН · ҰБТ 2026</p>
-    <h1>Біліміңді <span>өрнекте.</span><br>Мақсатыңа жақында.</h1>
+    <h1>ҰБТ-ға өз қарқыныңмен <span>дайындал</span></h1>
     <p class="ornek-start-description">Математика, физика, Қазақстан тарихы және сауаттылық пәндері бойынша тесттер мен түсіндірмелі тапсырмалар.</p>
     <div class="ornek-start-grid" aria-label="Пәнді таңдау">
       <button class="ornek-start-choice" type="button" data-start-subject="math" onclick="ornekStartupSelect('math')"><strong>Математикалық сауаттылық</strong><small>ҰБТ · тапсырмалар</small></button>
@@ -127,10 +127,25 @@ window.ornekStartupSelect=function(subject){
 <div id="boot-status" role="status" aria-live="polite" style="padding:28px;text-align:center;color:#665d89"><strong>Örnek жүктелуде…</strong><p>Пәндер мен сұрақтар дайындалып жатыр.</p></div>
 <script src="supabase.js" defer></script>
 <script src="email-auth.js" defer></script>
-<script src="boot.js?v=fast-start-v3" defer></script>
+<script src="boot.js?v=fast-start-v4" defer></script>
 <script defer src="ornek-privacy.js"></script>
 <script defer src="motivation-loop.js?v=3"></script>
-<script defer src="chat-electric-border.js?v=2"></script>
+<script>
+(() => {
+  let requested = false;
+  const observer = new MutationObserver(loadChatBorder);
+  function loadChatBorder() {
+    if (requested || !document.querySelector('#studySheet .assistant-composer')) return;
+    requested = true;
+    observer.disconnect();
+    const script = document.createElement('script');
+    script.src = 'chat-electric-border.js?v=2';
+    document.body.append(script);
+  }
+  observer.observe(document.body, {childList: true, subtree: true});
+  loadChatBorder();
+})();
+</script>
 <script defer src="sidebar-click.js?v=3"></script>
 <script defer src="reference-type-motion.js?v=1"></script>
 <script defer src="math-typesetting.js?v=3"></script>
