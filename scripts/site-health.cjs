@@ -20,6 +20,9 @@ function assetsFrom(html){
   const name=raw.replace(/^\/+/,'');
   if(/\.(?:js|css|png|jpg|webp|svg|woff2?|ico)$/i.test(name))names.add(name);
  }
+ for(const list of html.matchAll(/const startup(?:Styles|Scripts) = \[([\s\S]*?)\];/g)){
+  for(const path of list[1].matchAll(/'([^']+)'/g))names.add(path[1].split('?')[0]);
+ }
  return [...names];
 }
 function local(){
@@ -27,7 +30,7 @@ function local(){
  const boot=fs.readFileSync(path.join(root,'boot.js'),'utf8');
  const vercel=JSON.parse(fs.readFileSync(path.join(root,'vercel.json'),'utf8'));
  assert(/<title>[^<]*(?:рнек|rnek)/i.test(html),'Wrong or missing site title');
- assert(/src=["']boot\.js/.test(html),'index.html must load boot.js');
+ assert(assetsFrom(html).includes('boot.js'),'index.html must load boot.js');
  assert.equal(vercel.version,2,'Invalid vercel.json version');
  const assets=[...new Set([...scriptsFrom(boot),...assetsFrom(html),'boot.js','index.html'])];
  let bytes=0;const errors=[];
