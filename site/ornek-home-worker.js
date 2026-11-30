@@ -1,6 +1,7 @@
 /* Cache only the public homepage. Accounts, deep links, and APIs use the network. */
 const cacheName = 'ornek-public-home-v1';
 const home = new URL('/', self.location.origin).href;
+const revalidateAfter = 30 * 1000;
 const maxAge = 24 * 60 * 60 * 1000;
 
 async function refreshHome(cache) {
@@ -30,13 +31,18 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.mode !== 'navigate' || request.method !== 'GET' || request.url !== home) return;
 
-  const cache = caches.open(cacheName);
-  const cached = cache.then(store => store.match(home));
-  const refresh = cache.then(refreshHome);
+  const cached = caches.match(home, {cacheName}).catch(() => undefined);
+  const state = cached.then(response => ({
+    response,
+    age: Date.now() - Date.parse(response?.headers.get('Date') || '')
+  }));
+  const refresh = state.then(({age}) => {
+    if (age >= 0 && age < revalidateAfter) return;
+    return caches.open(cacheName).then(refreshHome);
+  });
   event.waitUntil(refresh.catch(() => {}));
-  event.respondWith(cached.catch(() => undefined).then(response => {
-    const fetchedAt = Date.parse(response?.headers.get('Date') || '');
-    if (response && Date.now() - fetchedAt < maxAge) return response;
+  event.respondWith(state.then(({response, age}) => {
+    if (response && age >= 0 && age < maxAge) return response;
     return refresh.catch(() => response || fetch(request));
   }));
 });
