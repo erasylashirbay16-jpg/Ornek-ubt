@@ -23,6 +23,7 @@ function assetsFrom(html){
  for(const list of html.matchAll(/const startup(?:Styles|Scripts) = \[([\s\S]*?)\];/g)){
   for(const path of list[1].matchAll(/'([^']+)'/g))names.add(path[1].split('?')[0]);
  }
+ for(const asset of html.matchAll(/script\.src = '([^']+)'/g))names.add(asset[1].split('?')[0]);
  return [...names];
 }
 function local(){

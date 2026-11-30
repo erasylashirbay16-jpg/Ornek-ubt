@@ -141,9 +141,8 @@ function loadFullSite() {
     'holo-logo.js?v=1',
     'supabase.js',
     'email-auth.js',
-    'boot.js?v=fast-start-v7',
+    'boot.js?v=fast-start-v8',
     'ornek-privacy.js',
-    'motivation-loop.js?v=3',
     'sidebar-click.js?v=3',
     'reference-type-motion.js?v=1',
     'math-typesetting.js?v=3',
@@ -195,6 +194,15 @@ if (window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
   requestAnimationFrame(() => requestAnimationFrame(loadFullSite));
 }
 window.setTimeout(loadFullSite, 250);
+window.addEventListener('ornek:ready', () => {
+  const loadMarquee = () => {
+    const script = document.createElement('script');
+    script.src = 'motivation-loop.js?v=3';
+    document.body.append(script);
+  };
+  if ('requestIdleCallback' in window) window.requestIdleCallback(loadMarquee, {timeout: 1500});
+  else window.setTimeout(loadMarquee, 0);
+}, {once: true});
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/ornek-home-worker.js').catch(() => {});

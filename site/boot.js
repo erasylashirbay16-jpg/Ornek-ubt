@@ -103,4 +103,5 @@ if(typeof applyQLanguage==='function')applyQLanguage();
 document.getElementById('boot-status')?.remove();
 document.body.classList.remove('ornek-loading');
 window.ornekOpenLearningLink?.();
+window.dispatchEvent(new Event('ornek:ready'));
 })().catch(ornekHandleStartupFailure);
