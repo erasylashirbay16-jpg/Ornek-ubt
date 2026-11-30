@@ -574,11 +574,11 @@
     const kk = l === "kk";
     const t = kk ? {
       subjects:"Пәндер каталогы", catalog:"Пәнді таңдау", home:"ҰБТ", tests:"Тест нұсқалары",
-      plan:"Оқу жоспары", analytics:"Нәтижелер", login:"Кіру", account:"Аккаунт",
+      plan:"Оқу жоспары", login:"Кіру", account:"Аккаунт",
       menu:"Мәзір", free:"Тегін дайындық", catalogTitle:"Өзіңе керек пәнді таңда"
     } : {
       subjects:"Каталог предметов", catalog:"Выбрать предмет", home:"ЕНТ", tests:"Варианты тестов",
-      plan:"План подготовки", analytics:"Результаты", login:"Войти", account:"Аккаунт",
+      plan:"План подготовки", login:"Войти", account:"Аккаунт",
       menu:"Меню", free:"Бесплатная подготовка", catalogTitle:"Выбери предмет"
     };
     const available = subjects();
@@ -590,7 +590,7 @@
         '<span class="ornek-v3-subject-arrow" aria-hidden="true">↗</span></button>';
     }).join("");
     const links = [
-      ["home",t.home],["tests",t.tests],["plan",t.plan],["analytics",t.analytics],["blog","Блог"],["specialities",kk?"Мамандықтар":"Специальности"]
+      ["home",t.home],["tests",t.tests],["plan",t.plan],["blog","Блог"]
     ];
     const mid = links.map(([key,label]) =>
       '<button type="button" class="ornek-v3-link' + (key==="home" ? " is-current" : "") +
@@ -645,7 +645,6 @@
       blog?.scrollIntoView();
       return;
     }
-    if(id === "specialities") { location.href="/specialities"; return; }
     if (id==="home") {
       window.scrollTo({top:0,behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
       return;
@@ -654,7 +653,7 @@
       if (typeof showAccount==="function") showAccount();
       return;
     }
-    const routes = {tests:"testsPage",plan:"planner",analytics:"analytics"};
+    const routes = {tests:"testsPage",plan:"planner"};
     if (routes[id] && typeof openSubject==="function") {
       openSubject("math");
       if (typeof subjectNavigate==="function") subjectNavigate(routes[id]);
