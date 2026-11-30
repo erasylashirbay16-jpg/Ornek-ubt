@@ -4,38 +4,29 @@
   const routes = {
     math: {
       slug: 'math-literacy', size: 10, draft: readDraft,
-      resume: resumeDraft, results: () => variantResults
+      resume: resumeDraft
     },
     reading: {
       slug: 'reading-literacy', size: 10, variants: readingVariants,
       draft: () => readStore('ornek-reading-draft-v1', null),
-      resume: resumeReading, results: readingResults
+      resume: resumeReading
     },
     history: {
       slug: 'kazakhstan-history', size: 20, variants: historyVariants,
       draft: () => readStore('ornek-history-draft-v2', null),
-      resume: resumeHistory, results: historyResults, review: historyReview
+      resume: resumeHistory
     },
     profile: {
       slug: 'mathematics', size: 40, variants: profileVariants,
       draft: () => profileRead('draft', null),
-      resume: resumeProfile, results: profileResults, review: profileReview
+      resume: resumeProfile
     },
     physics: {
       slug: 'physics', size: 40, variants: physicsVariants,
       draft: () => physicsRead('draft', null),
-      resume: resumePhysics, results: physicsResults, review: physicsReview
+      resume: resumePhysics
     }
   };
-
-  function results(route) {
-    return Object.entries(route.results()).flatMap(([number, result]) => {
-      const score = result?.correct;
-      const date = Date.parse(result?.date);
-      if (!Number.isInteger(score) || score < 0 || score > route.size || !Number.isFinite(date)) return [];
-      return [{number: Number(number), score, date}];
-    }).sort((a, b) => a.date - b.date);
-  }
 
   function draftFor(route) {
     const draft = route.draft();
@@ -49,22 +40,17 @@
     if (action === 'resume') {
       if (draftFor(route)) route.resume();
       else subjectNavigate('testsPage');
-    } else if (action === 'result' && route.review) {
-      const last = results(route).at(-1);
-      if (last) route.review(last.number);
-      else subjectNavigate('analytics');
     } else {
-      subjectNavigate(action === 'result' ? 'analytics' : action);
+      subjectNavigate(action);
     }
   }
 
   function progressPanel(id = null) {
     const entries = (id ? [[id, routes[id]]] : Object.entries(routes)).map(([key, route]) => ({
-      key, route, draft: draftFor(route), results: results(route)
+      key, draft: draftFor(route)
     }));
     const next = entries.filter(item => item.draft).sort((a, b) => b.draft.end - a.draft.end)[0];
-    const recent = entries.filter(item => item.results.length).sort((a, b) => b.results.at(-1).date - a.results.at(-1).date)[0];
-    if (!id && !next && !recent && !ornekAccount.user) return null;
+    if (!id && !next && !ornekAccount.user) return null;
     const panel = document.createElement('section');
     panel.className = 'learning-progress-panel';
     const heading = document.createElement('h2');
@@ -90,28 +76,8 @@
         ? words('Жаттығуды жалғастыру', 'Продолжить тренировку')
         : words('Аяқталған тестті ашу', 'Открыть завершённый тест'));
     }
-    if (recent) {
-      const last = recent.results.at(-1);
-      const text = document.createElement('p');
-      text.textContent = words('Соңғы нәтиже', 'Последний результат') + ' · ' +
-        pickerName(recent.key) + ' · ' + last.score + ' / ' + recent.route.size;
-      panel.append(text);
-      button(recent.key, 'result', words('Нәтижені ашу', 'Открыть результат'));
-      if (recent.results.length >= 2) {
-        const graph = document.createElement('ol');
-        graph.className = 'learning-score-chart';
-        graph.setAttribute('aria-label', words('Соңғы нұсқалардағы нәтиже', 'Результаты последних вариантов'));
-        for (const attempt of recent.results.slice(-7)) {
-          const item = document.createElement('li');
-          item.title = new Date(attempt.date).toLocaleDateString(ru() ? 'ru' : 'kk');
-          item.innerHTML = `<strong>${attempt.score}/${recent.route.size}</strong><span aria-hidden="true" style="--score:${attempt.score/recent.route.size*100}%"></span><small>№ ${attempt.number}</small>`;
-          graph.append(item);
-        }
-        panel.append(graph);
-      }
-    }
-    const key = id || recent?.key || next?.key || 'math';
-    if (!next && !recent) button(key, 'testsPage', words('Тест нұсқаларын ашу', 'Открыть варианты тестов'));
+    const key = id || next?.key || 'math';
+    if (!next) button(key, 'testsPage', words('Тест нұсқаларын ашу', 'Открыть варианты тестов'));
     button(key, 'collection', words('Қателерді қайталау', 'Повторить ошибки'));
     panel.append(actions);
     return panel;
