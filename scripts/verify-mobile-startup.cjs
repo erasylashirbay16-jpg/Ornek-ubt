@@ -72,6 +72,12 @@ async function waitServer(){
     await page.waitForFunction(()=>!document.body.classList.contains('on-welcome'),null,{timeout:9000});
     const main=await page.locator('#main-content').innerText();
     assert(/Математика/.test(main),'Early-selected mathematics did not open');
+    const consent=page.locator('.op-banner button').filter({hasText:'Міндеттілер ғана'});
+    if(await consent.isVisible())await consent.click();
+    await page.locator('.hamburger').click({timeout:5000});
+    // A mobile overlay must cover the page without intercepting sidebar taps.
+    await page.locator('aside nav button[data-section="testsPage"]').click({timeout:5000});
+    await page.locator('#app h1').filter({hasText:'Тест нұсқалары'}).waitFor({timeout:5000});
    }else{
     const hero=page.locator('#welcome .arch-hero');
     assert(await hero.isVisible(),'Landing hero must be visible');

@@ -26,7 +26,7 @@
   text-decoration: underline;
 }
 .learning-path-links { margin-top: 16px; }
-.learning-path-links a, .public-subject nav a { color: #5733ad; }
+.learning-path-links a { color: #5733ad; }
 .learning-score-chart {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
@@ -45,24 +45,43 @@
 }
 body.public-subject {
   margin: 0;
-  background: #f8f6ff;
-  color: #28213a;
-  font: 1rem/1.65 system-ui, sans-serif;
+  background: var(--study-canvas);
+  color: var(--study-text);
+  font: 1rem/1.65 var(--study-body);
 }
 .public-subject .public-wrap {
-  width: min(720px, calc(100% - 32px));
+  width: min(760px, calc(100% - 32px));
   margin-inline: auto;
 }
-.public-subject header { padding: 20px 0; }
-.public-subject header a { color: #473083; font-size: 1.5rem; font-weight: 800; }
-.public-subject nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-.public-subject h1 { font-size: clamp(1.9rem, 6vw, 3.2rem); line-height: 1.12; }
-.public-subject .public-action {
-  display: inline-block;
-  padding: 12px 18px;
-  margin: 5px 8px 5px 0;
-  border-radius: 10px;
-  background: #633ac3;
-  color: #fff;
-  font-weight: 700;
+.public-subject header { padding: 24px 0; border-bottom: 1px solid var(--study-line); }
+.public-subject header a {
+  color: var(--study-text);
+  font: 700 1.5rem var(--study-heading);
+  text-decoration: none;
 }
+.public-subject main { padding-block: 24px; }
+.public-subject nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 16px; }
+.public-subject article {
+  padding: clamp(20px, 5vw, 44px);
+  background: var(--study-surface);
+  border-color: var(--study-line);
+  color: var(--study-text);
+}
+.public-subject h1, .public-subject h2 { font-family: var(--study-heading); }
+.public-subject h1 { margin: 0 0 16px; font-size: clamp(1.9rem, 6vw, 3.2rem); line-height: 1.12; }
+.public-subject p, .public-subject li { color: var(--study-muted); }
+.public-subject a { color: var(--study-accent); text-underline-offset: 4px; }
+.public-subject a:focus-visible { outline: 2px solid var(--study-accent); outline-offset: 4px; }
+.public-subject .public-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  margin: 8px 12px 8px 0;
+  border-radius: 10px;
+  background: var(--study-action);
+  color: var(--study-on-action);
+  font-weight: 700;
+  text-decoration: none;
+}
+.public-subject .public-action:hover { background: var(--study-action-hover); }

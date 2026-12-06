@@ -1,2 +1,10 @@
-/* Örnek has one public address; preserve path, query and hash on old aliases. */
-(()=>{const host='ornek-ubt.vercel.app';if(location.hostname.endsWith('.vercel.app')&&location.hostname!==host)location.replace('https://'+host+location.pathname+location.search+location.hash)})();
+/* Send legacy Vercel aliases to the public site and allow branch previews. */
+(() => {
+  const canonicalHost = 'ornek-ubt.vercel.app';
+  const {hostname, pathname, search, hash} = location;
+  const branchPreview = hostname.startsWith('ornek-git-') &&
+    hostname.endsWith('-erasylashirbay16-6886.vercel.app');
+  if (!branchPreview && hostname.endsWith('.vercel.app') && hostname !== canonicalHost) {
+    location.replace('https://' + canonicalHost + pathname + search + hash);
+  }
+})();

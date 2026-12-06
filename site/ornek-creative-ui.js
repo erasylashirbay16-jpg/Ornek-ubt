@@ -746,10 +746,9 @@
     const counter = container.querySelector(":scope > .ornek-unt-counter");
     const facts = container.querySelector(":scope > .arch-facts");
     const subjects = container.querySelector(":scope > #arch-subjects");
-    if (counter && hero.nextElementSibling !== counter) hero.after(counter);
-    if (facts && (counter || hero).nextElementSibling !== facts) (counter || hero).after(facts);
-    if (subjects && (facts || counter || hero).nextElementSibling !== subjects)
-      (facts || counter || hero).after(subjects);
+    if (facts && hero.nextElementSibling !== facts) hero.after(facts);
+    if (subjects && (facts || hero).nextElementSibling !== subjects) (facts || hero).after(subjects);
+    if (counter && (subjects || facts || hero).nextElementSibling !== counter) (subjects || facts || hero).after(counter);
 
     // The boot placeholder was in normal document flow and left a 142px
     // empty band above the sticky navigation until every script had loaded.
