@@ -4,64 +4,160 @@
 <meta name="google-site-verification" content="HSNRlMGRoSz6GDTbPRlrTB704zaKaTCpY3yAzv9FnKA" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f6f6fc">
+  <meta name="theme-color" content="#0c0b12">
   <meta name="description" content="Өрнек — физика, бейіндік математика, Қазақстан тарихы, математикалық және оқу сауаттылығынан ҰБТ-ға дайындық. Түсіндірмелі тапсырмалар, тест нұсқалары және жеке аккаунт.">
   <title>Өрнек — ҰБТ-ға дайындық</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/ornek-favicon.png?v=20261110">
 <link rel="canonical" href="https://ornek-ubt.vercel.app/">
+<link rel="stylesheet" href="study-theme.css?v=study-desk-v1">
 <style>
 
-/* Mobile-first startup screen: always visible before all question-bank scripts execute. */
-body.ornek-loading{margin:0;background:#f3f0e8!important;font-family:system-ui,sans-serif}
-body.ornek-loading>#ornek-startup{display:block!important;position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;background:#f3f0e8!important;color:#28243c!important;transform:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
-body:not(.ornek-loading)>#ornek-startup{display:none!important}
-body.ornek-loading>#boot-status{display:none!important}
-#ornek-startup,#ornek-startup *{box-sizing:border-box}
-.ornek-start-bar{height:78px;background:#fff;border-bottom:1px solid #e9e4f5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(24px,calc((100% - 1080px)/2))}
-.ornek-start-mark{display:flex;align-items:center;gap:12px;font-size:24px;letter-spacing:-.07em;color:#4d328a;font-weight:800}
-.ornek-start-symbol{width:37px;height:37px;display:grid;place-items:center;background:#7350d2;color:#fff;border-radius:12px;font-size:21px;font-weight:700;letter-spacing:0}
-.ornek-start-suffix{color:#6d6480;font-size:12px;font-weight:600;letter-spacing:0}
-.ornek-start-inner{max-width:1080px;margin:0 auto;padding:clamp(36px,7vw,80px) 24px 60px}
-.ornek-start-kicker{font-size:12px;letter-spacing:.13em;color:#7150c1;font-weight:800;margin:0 0 20px}
-#ornek-startup h1{font-size:clamp(32px,5.5vw,62px)!important;line-height:1.1!important;letter-spacing:-.055em!important;max-width:750px!important;margin:0!important;color:#27223c!important;font-weight:820!important}
-#ornek-startup h1 span{color:#7451d0}
-.ornek-start-description{max-width:610px;font-size:clamp(15px,2vw,18px);line-height:1.7;color:#675d7b;margin:23px 0 32px}
-.ornek-start-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:660px}
-.ornek-start-choice{min-height:58px;padding:21px 20px!important;background:#f9f6ee!important;color:#262822!important;border:0!important;border-bottom:1px solid #ddd8d0!important;border-radius:0!important;text-align:left!important;cursor:pointer!important;display:flex!important;align-items:center;gap:12px;justify-content:space-between!important;transition:background-color .15s!important}
-.ornek-start-choice:hover,.ornek-start-choice[aria-pressed="true"]{border-color:#997bea!important;background:#e9eadf!important}
-.ornek-start-choice strong{font-size:16px;font-weight:750;line-height:1.35}
-.ornek-start-choice small{font-size:12px;color:#867d9a}
-.ornek-start-state[hidden]{display:none}
-.ornek-start-state{margin:31px 0 0;max-width:620px;font-size:13px;line-height:1.6;color:#746783;display:flex;gap:12px;align-items:center}
-.ornek-start-indicator{display:inline-block;flex:none;width:17px;height:17px;border:2px solid #cfc4ed;border-top-color:#7955d6;border-radius:50%;animation:ornek-early-spin .9s linear infinite}
-@keyframes ornek-early-spin{to{transform:rotate(360deg)}}
-#ornek-startup[aria-busy="false"] .ornek-start-indicator{display:none}
-.ornek-start-retry{display:none!important;cursor:pointer!important;background:#7152c9!important;color:#fff!important;margin-top:16px!important;border:0!important;border-radius:11px!important;padding:12px 21px!important;font-size:14px!important;font-weight:650!important}
-#ornek-startup[data-error="true"] .ornek-start-retry{display:inline-flex!important}
-@media(max-width:700px){
-.ornek-start-bar{height:66px;padding:0 20px}
-.ornek-start-suffix{display:none}
-.ornek-start-inner{padding:42px 20px 44px}
-.ornek-start-choice{min-height:58px;padding:16px!important}
-.ornek-start-choice strong{font-size:14px}
-.ornek-start-description{margin:17px 0 25px}
+/* Keep the subject picker usable while the full lesson bank loads. */
+body.ornek-loading {
+  margin: 0;
+  background: #0c0b12 !important;
+  font-family: var(--study-body, system-ui, sans-serif);
 }
-@media(prefers-reduced-motion:reduce){.ornek-start-indicator{animation:none}}
+body.ornek-loading > #ornek-startup {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  height: 100dvh !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  background: #0c0b12 !important;
+  color: #f4f1fc !important;
+}
+body:not(.ornek-loading) > #ornek-startup,
+body.ornek-loading > #boot-status { display: none !important; }
+#ornek-startup, #ornek-startup * { box-sizing: border-box; }
+.ornek-start-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1080px, calc(100% - 32px));
+  min-height: 72px;
+  margin-inline: auto;
+  border-bottom: 1px solid #343043;
+}
+.ornek-start-mark {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font: 700 24px/1 var(--study-heading, system-ui, sans-serif);
+}
+.ornek-start-symbol { flex: none; }
+.ornek-start-suffix { color: #b0a8c5; font-size: 13px; }
+.ornek-start-inner {
+  width: min(1080px, calc(100% - 32px));
+  margin-inline: auto;
+  padding-block: clamp(24px, 5vw, 64px) 32px;
+}
+.ornek-start-inner h1 {
+  max-width: 17ch;
+  margin: 0 0 16px !important;
+  color: #f4f1fc !important;
+  font: 700 clamp(34px, 6vw, 64px)/1.04 var(--study-heading, system-ui, sans-serif) !important;
+  letter-spacing: -.045em;
+  text-wrap: initial;
+}
+.ornek-start-inner h1 span { color: #b59dff; }
+.ornek-start-description {
+  max-width: 54ch;
+  margin: 0 0 24px;
+  color: #b0a8c5;
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.55;
+}
+.ornek-start-grid { display: grid; gap: 8px; max-width: 640px; }
+.ornek-start-choice {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 16px !important;
+  background: #15131f !important;
+  color: #f4f1fc !important;
+  border: 1px solid #343043 !important;
+  border-radius: 10px !important;
+  text-align: left !important;
+  cursor: pointer;
+}
+.ornek-start-choice:hover, .ornek-start-choice[aria-pressed=true] {
+  border-color: #a58aff !important;
+  background: #302544 !important;
+}
+.ornek-start-choice strong { font-size: 15px; line-height: 1.35; }
+.ornek-start-choice small { color: #b0a8c5; font-size: 12px; text-align: right; }
+.ornek-start-state[hidden] { display: none; }
+.ornek-start-state {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0 0;
+  color: #b0a8c5;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ornek-start-indicator {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #343043;
+  border-top-color: #b59dff;
+  border-radius: 50%;
+  animation: ornek-early-spin .9s linear infinite;
+}
+@keyframes ornek-early-spin { to { transform: rotate(360deg); } }
+#ornek-startup[aria-busy=false] .ornek-start-indicator { display: none; }
+.ornek-start-retry {
+  display: none !important;
+  margin-top: 16px;
+  padding: 12px 20px;
+  background: #a58aff !important;
+  color: #1a1232 !important;
+  border: 0;
+  border-radius: 10px;
+  min-height: 44px;
+  font: 700 14px var(--study-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+#ornek-startup[data-error=true] .ornek-start-retry { display: inline-flex !important; }
+#ornek-startup button:focus-visible { outline: 2px solid #b59dff; outline-offset: 3px; }
+@media (max-width: 500px) {
+  .ornek-start-bar { min-height: 56px; }
+  .ornek-start-suffix { display: none; }
+  .ornek-start-choice { padding: 10px 12px !important; }
+  .ornek-start-choice strong { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ornek-start-indicator { animation: none; } }
 
-#boot-status{position:fixed;top:44%;left:50%;transform:translate(-50%,-50%);z-index:100;width:min(420px,calc(100% - 32px));background:#ffffffed;border:1px solid #e8e1f5;border-radius:20px;box-shadow:0 20px 75px #63539025;line-height:1.65}
-#boot-status p{font-size:13px;color:#7c7392;margin:7px 0 0}
-#boot-status.ornek-boot-error{padding:28px!important}
-#boot-status.ornek-boot-error h2{margin:0 0 8px}
-#boot-status.ornek-boot-error button{margin-top:16px}
+#boot-status {
+  position: fixed;
+  inset: 44% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  width: min(420px, calc(100% - 32px));
+  background: var(--study-surface);
+  border: 1px solid var(--study-line);
+  border-radius: 20px;
+  color: var(--study-text);
+  line-height: 1.65;
+}
+#boot-status p { font-size: 13px; color: var(--study-muted); margin: 8px 0 0; }
+#boot-status.ornek-boot-error h2 { margin: 0 0 8px; }
+#boot-status.ornek-boot-error button { margin-top: 16px; }
 </style>
 </head>
 <body class="on-welcome ornek-loading">
   <aside aria-label="Негізгі навигация"><div class="logo"></div><nav></nav></aside>
   <main id="main-content"><header class="top"><div class="topbrand"></div><div class="toptools"></div></header><div id="app"></div><footer class="site-footer" data-ornek-privacy-footer></footer></main>
 <section id="ornek-startup" role="region" aria-label="Örnek сайты жүктелуде" aria-busy="true">
-  <div class="ornek-start-bar"><div class="ornek-start-mark"><span class="ornek-start-symbol" aria-hidden="true">Ö</span><span>Örnek</span></div><span class="ornek-start-suffix">ҰБТ-ға дайындық платформасы</span></div>
+  <div class="ornek-start-bar"><div class="ornek-start-mark"><img class="ornek-start-symbol" src="assets/ornek-icon.svg" alt="" width="32" height="32"><span>Örnek</span></div><span class="ornek-start-suffix">ҰБТ-ға дайындық платформасы</span></div>
   <div class="ornek-start-inner">
-    <p class="ornek-start-kicker">ҚАЗАҚСТАН · ҰБТ 2026</p>
     <h1>ҰБТ-ға өз қарқыныңмен <span>дайындал</span></h1>
     <p class="ornek-start-description">Математика, физика, Қазақстан тарихы және сауаттылық пәндері бойынша тесттер мен түсіндірмелі тапсырмалар.</p>
     <div class="ornek-start-grid" aria-label="Пәнді таңдау">
@@ -89,7 +185,7 @@ window.ornekStartupSelect=function(subject){
 };
 </script>
 
-<div id="boot-status" role="status" aria-live="polite" style="padding:28px;text-align:center;color:#665d89"><strong>Örnek жүктелуде…</strong><p>Пәндер мен сұрақтар дайындалып жатыр.</p></div>
+<div id="boot-status" role="status" aria-live="polite" style="padding:28px;text-align:center"><strong>Örnek жүктелуде…</strong><p>Пәндер мен сұрақтар дайындалып жатыр.</p></div>
 <script>
 // Paint the inline subject picker before the full site's styles compete for bandwidth.
 let activated = false;
@@ -122,16 +218,16 @@ function loadFullSite() {
     'math-typesetting.css?v=1',
     'settings.css?v=1',
     'landing-guide.css?v=1',
-    'learning-path.css?v=1',
+    'learning-path.css?v=study-desk-v1',
     'exam-interactions.css?v=20261113-exam-interactions-v1',
     'landing-refresh.css',
-    'interface-cleanup.css',
+    'interface-cleanup.css?v=study-desk-v1',
   ];
   const startupScripts = [
     'canonical.js',
     'supabase.js',
     'email-auth.js',
-    'boot.js?v=fast-start-v8',
+    'boot.js?v=study-desk-v1',
     'ornek-privacy.js',
     'sidebar-click.js?v=3',
     'math-typesetting.js?v=3',

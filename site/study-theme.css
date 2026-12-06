@@ -1,0 +1,47 @@
+@font-face {
+  font-family: Ornek Study;
+  src: url("assets/golos-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Ornek Study;
+  src: url("assets/golos-600.ttf") format("truetype");
+  font-weight: 600 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Ornek Heading;
+  src: url("assets/onest-700.ttf") format("truetype");
+  font-weight: 600 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --study-canvas: #0c0b12;
+  --study-surface: #15131f;
+  --study-raised: #1c192a;
+  --study-hover: #282237;
+  --study-line: #343043;
+  --study-text: #f4f1fc;
+  --study-muted: #b0a8c5;
+  --study-accent: #b59dff;
+  --study-action: #a58aff;
+  --study-action-hover: #c2afff;
+  --study-on-action: #1a1232;
+  --study-selected: #302544;
+  --study-right: #8ae4bf;
+  --study-right-surface: #172e28;
+  --study-wrong: #ffb2bd;
+  --study-wrong-surface: #3c222e;
+  --study-warning: #f4ce8a;
+  --study-ease: cubic-bezier(.2, .7, .25, 1);
+  --study-body: Ornek Study, system-ui, sans-serif;
+  --study-heading: Ornek Heading, Ornek Study, system-ui, sans-serif;
+}
+:root[data-ornek-contrast=high] {
+  --study-muted: #e0d7f4;
+  --study-line: #82778f;
+  --study-accent: #d2c1ff;
+}

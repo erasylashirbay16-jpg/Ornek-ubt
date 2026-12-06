@@ -1,78 +1,854 @@
-/* Flat, opaque surfaces for the reading and practice experience. */
-:root {
-  --study-paper: #f3f0e8;
-  --study-surface: #f9f6ee;
-  --study-line: #d6d2c7;
-  --study-ink: #252921;
-  --study-muted: #4f554a;
-  --study-accent: #395449;
+/* Shared study colors applied after the original feature layouts. */
+html:root {
+  color-scheme: dark;
+  background: var(--study-canvas) !important;
+  scrollbar-color: var(--study-line) var(--study-canvas);
+  --canvas: var(--study-canvas);
+  --paper: var(--study-canvas);
+  --surface: var(--study-surface);
+  --ink: var(--study-text);
+  --muted: var(--study-muted);
+  --line: var(--study-line);
+  --lavender: var(--study-selected);
+  --purple: var(--study-action);
+  --purple-hover: var(--study-action-hover);
+  --q-focus: var(--study-accent);
+  --q-surface: var(--study-surface);
+  --op-primary: var(--study-accent);
+  --op-text: var(--study-text);
+  --op-muted: var(--study-muted);
+  --op-border: var(--study-line);
 }
-
 html body,
 html body.on-welcome,
 html body:not(.on-welcome) {
-  background: var(--study-paper) !important;
-  color: var(--study-ink);
+  background: var(--study-canvas) !important;
+  color: var(--study-text);
+  font-family: var(--study-body);
 }
+body :is(h1, h2, h3) { font-family: var(--study-heading); }
+body :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--study-accent) !important;
+  outline-offset: 3px;
+}
+body :is(button, .arch-cta):not(:disabled) {
+  transition: background-color 160ms var(--study-ease), border-color 160ms var(--study-ease), color 160ms var(--study-ease), transform 160ms var(--study-ease);
+}
+body :is(button, .arch-cta):active:not(:disabled) { transform: translateY(1px); }
+body :is(.ornek-star-border, .arch-hero, .arch-example)::before,
+body :is(.ornek-star-border, .arch-hero, .arch-example)::after,
+body #welcome :is(.ob-demo-decoration, .ob-quick-label, .visual-controls),
+body .line-sidebar-index {
+  display: none !important;
+}
+body .ornek-star-border { animation: none !important; }
+body button:disabled { cursor: not-allowed; }
 
-body.on-welcome #welcome > :is(.arch-nav, .welcome-nav).ornek-header-v3,
-body.on-welcome #welcome > :is(.arch-nav, .welcome-nav).ornek-header-v3.ornek-nav-scrolled,
-body.on-welcome #welcome .arch-hero,
-body.on-welcome #welcome .arch-hero .arch-example,
-body #welcome .arch-subject,
-body #welcome .arch-subject:hover {
+.ornek-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2147483001;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--study-action);
+  color: var(--study-on-action);
+  transform: translateY(-160%);
+}
+.ornek-skip:focus { transform: none; }
+
+/* Landing and catalog */
+body.on-welcome #welcome {
+  --landing-ink: var(--study-text);
+  --landing-muted: var(--study-muted);
+  --landing-accent: var(--study-accent);
+  --landing-wash: var(--study-raised);
+  --landing-paper: var(--study-surface);
+  --landing-line: var(--study-line);
+  --landing-focus: var(--study-accent);
+  --landing-heading: var(--study-heading);
+  --arch-purple: var(--study-accent);
+  background: var(--study-canvas) !important;
+  color: var(--study-text);
+  font-family: var(--study-body);
+  padding-bottom: 32px;
+}
+body.on-welcome #welcome > .arch-nav.ornek-header-v3,
+body.on-welcome #welcome > .arch-nav.ornek-header-v3.ornek-nav-scrolled {
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-brand-name, .ornek-v3-mainlinks > button, .ornek-v3-subject-copy strong) {
+  color: var(--study-text) !important;
+}
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-brand-dot, .ornek-v3-subject-arrow) {
+  color: var(--study-accent) !important;
+}
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-catalog, .ornek-v3-language, .ornek-settings-trigger, .ornek-v3-menu-toggle) {
+  background: var(--study-raised) !important;
+  border-color: var(--study-line) !important;
+  color: var(--study-muted) !important;
+  box-shadow: none !important;
+}
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-catalog, .ornek-settings-trigger, .ornek-v3-menu-toggle) {
+  min-height: 44px !important;
+  border-radius: 10px !important;
+}
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-mainlinks > button:is(:hover, .is-current), .ornek-v3-language > button.is-current, .ornek-v3-catalog:is(:hover, [aria-expanded=true]), .ornek-settings-trigger:hover) {
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+  box-shadow: none !important;
+}
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-popover, .ornek-v3-mobile-panel) {
   background: var(--study-surface) !important;
   border-color: var(--study-line) !important;
-  border-radius: 4px !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  transform: none !important;
+  color: var(--study-text) !important;
+  max-height: min(76dvh, 620px);
+  overflow-y: auto;
+}
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-subject, .ornek-v3-mobile-panel > button:not(.ornek-v3-subject), .ornek-v3-popover-top, .ornek-v3-mobile-heading) {
+  background: transparent !important;
+  border-color: var(--study-line) !important;
+  color: var(--study-text) !important;
+}
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-subject:hover, .ornek-v3-mobile-panel > button:not(.ornek-v3-subject):hover, .ornek-v3-subject-icon) {
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+}
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-subject-copy small, .ornek-v3-popover-top small, .ornek-v3-language > button:not(.is-current)) {
+  color: var(--study-muted) !important;
+}
+
+body.on-welcome #welcome .ornek-header-v3 :is(button, a):focus-visible {
+  outline: 2px solid var(--study-accent) !important;
 }
 
 body.on-welcome #welcome .arch-hero {
-  --landing-ink: var(--study-ink);
-  --landing-muted: var(--study-muted);
-  --landing-accent: var(--study-accent);
-  --landing-wash: var(--study-paper);
-  --landing-line: var(--study-line);
-  --landing-focus: var(--study-accent);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  min-height: clamp(500px, 67svh, 650px);
+  margin-bottom: 0;
+  padding: clamp(28px, 4.8vw, 68px) !important;
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-line);
+  border-radius: 24px;
 }
-
-body.on-welcome #welcome .arch-hero h1 em {
-  color: var(--study-accent) !important;
+body.on-welcome #welcome .arch-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(40px, 5.3vw, 77px) !important;
+  line-height: 1.02 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.045em !important;
+  text-wrap: initial;
 }
-
-body #welcome .arch-subject-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 0 !important;
+body.on-welcome #welcome .arch-hero h1 .study-hero-accent {
+  color: var(--study-accent);
 }
-
-body #welcome .arch-subject-grid > .arch-subject {
-  grid-column: auto !important;
-  min-height: auto !important;
-  border-width: 0 0 1px !important;
-  border-radius: 0 !important;
+body.on-welcome #welcome .arch-hero-copy > p {
+  max-width: 39ch;
+  margin-block: 24px;
+  line-height: 1.65;
 }
-
-body #welcome .arch-subject-grid > .arch-subject:hover {
-  background: #eceee3 !important;
+body.on-welcome #welcome :is(.arch-cta, .ornek-v3-login, .landing-guide button:not(.secondary)) {
+  background: var(--study-action) !important;
+  color: var(--study-on-action) !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  font-weight: 700;
+  box-shadow: none !important;
 }
-
-body .ornek-star-border::before,
-body .ornek-star-border::after,
-body #welcome .ob-demo-decoration {
-  content: none !important;
+body.on-welcome #welcome :is(.arch-cta:hover, .ornek-v3-login:hover, .landing-guide button:not(.secondary):hover) {
+  background: var(--study-action-hover) !important;
 }
-
-body #welcome .arch-subject:hover,
-body #welcome .arch-cta:hover,
-body #welcome .ob-quick-buttons button:hover {
+body.on-welcome #welcome .arch-cta {
+  display: inline-flex;
+  gap: 16px;
+  min-height: 48px;
+  padding-inline: 20px;
+}
+body #welcome .arch-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 24px;
+  font-size: 13px;
+}
+body.on-welcome #welcome .arch-hero-copy .ob-quick-launch { margin-top: 16px; }
+body #welcome .ob-quick-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+body #welcome .ob-quick-buttons button {
+  background: var(--study-raised) !important;
+  color: var(--study-text) !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
   animation: none !important;
 }
+body #welcome .ob-quick-buttons button :is(span, b) { color: var(--study-accent) !important; }
 
-body :is(button, input, select, textarea, summary, a):focus-visible {
-  outline: 2px solid var(--study-accent);
-  outline-offset: 3px;
+body.on-welcome #welcome .arch-hero .arch-example {
+  padding: clamp(20px, 3vw, 36px) !important;
+  background: var(--study-raised) !important;
+  border-top: 2px solid var(--study-action);
+  border-radius: 20px;
+  color: var(--study-text);
+}
+body #welcome .arch-example-top {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--study-line);
+  margin-bottom: 16px;
+}
+body #welcome .arch-example h2 { max-width: 28ch; text-wrap: pretty; }
+body #welcome .arch-demo-options { gap: 8px; }
+body #welcome .arch-demo-options button {
+  min-height: 52px;
+  border: 1px solid var(--study-line) !important;
+  background: var(--study-surface) !important;
+  border-radius: 10px;
+  color: var(--study-text) !important;
+  font-size: 15px;
+}
+body.on-welcome #welcome .arch-example .arch-demo-options button > span {
+  background: var(--study-raised) !important;
+  color: var(--study-muted) !important;
+}
+body #welcome .arch-demo-options button:hover { border-color: var(--study-accent) !important; }
+body #welcome .arch-demo-options button.correct {
+  background: var(--study-right-surface) !important;
+  color: var(--study-right) !important;
+  border-color: var(--study-right) !important;
+}
+body #welcome .arch-demo-options button.incorrect {
+  background: var(--study-wrong-surface) !important;
+  color: var(--study-wrong) !important;
+  border-color: var(--study-wrong) !important;
+}
+body.on-welcome #welcome .arch-example .arch-demo-options button:is(.correct, .incorrect) > span {
+  background: transparent !important;
+  color: inherit !important;
+}
+body #welcome #arch-demo-feedback { margin-bottom: 0; min-height: 2.5em; }
+
+body.on-welcome #welcome .arch-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: clamp(16px, 2.5vw, 32px) 0;
+  border: 0;
+  border-bottom: 1px solid var(--study-line);
+  margin: 0;
+}
+body #welcome .arch-facts > div {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  text-align: center;
+  border-color: var(--study-line) !important;
+}
+body #welcome .arch-facts > div + div { border-inline-start: 1px solid var(--study-line); }
+body #welcome .arch-facts strong {
+  color: var(--study-text) !important;
+  font-family: var(--study-heading);
+  font-size: clamp(24px, 4vw, 46px);
+  font-variant-numeric: tabular-nums;
+}
+body #welcome .arch-facts span { max-width: none; color: var(--study-muted) !important; font-size: 13px; }
+body #welcome .arch-facts > p { display: none; }
+
+body.on-welcome #welcome #arch-subjects { padding-top: clamp(32px, 5vw, 56px); margin-bottom: 40px; }
+body.on-welcome #welcome .arch-section-title { padding-top: 0; margin: 0 0 24px; }
+body #welcome .arch-category { margin: 16px 0 12px; }
+body #welcome :is(.arch-section-title, .arch-how, .ornek-method, .ornek-faq, .landing-guide) h2 {
+  color: var(--study-text) !important;
+  font-family: var(--study-heading);
+}
+body #welcome .arch-section-title p { color: var(--study-muted) !important; }
+body #welcome .arch-subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+body #welcome .arch-profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+body #welcome .arch-subject-grid > .arch-subject {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 214px;
+  padding: 20px !important;
+  isolation: isolate;
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  color: var(--study-text) !important;
+  text-align: left;
+}
+body #welcome .arch-subject-grid > .arch-subject:hover {
+  background: var(--study-raised) !important;
+  border-color: var(--study-accent) !important;
+  transform: translateY(-2px) !important;
+  animation: none !important;
+}
+body #welcome .arch-subject-grid > .arch-subject:active { transform: translateY(1px) !important; }
+body #welcome .arch-subject-grid .arch-card-top {
+  position: static;
+  display: flex;
+  justify-content: start;
+  width: auto;
+  margin: 0 0 16px;
+}
+body #welcome .arch-subject-grid .arch-subject-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+}
+body #welcome .arch-subject-grid :is(.arch-free, .arch-card-arrow) { display: none; }
+body #welcome .arch-subject-grid h3 {
+  padding: 0;
+  margin: 0 0 6px;
+  max-width: 100%;
+  font-size: clamp(18px, 1.8vw, 25px);
+  color: var(--study-text) !important;
+  text-wrap: pretty;
+}
+body #welcome .arch-subject-grid p { padding: 0; color: var(--study-muted) !important; margin: 0 0 16px; }
+body #welcome .arch-subject-grid .arch-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: auto 0 0;
+  padding: 12px 0 0;
+  border-color: var(--study-line) !important;
+  color: var(--study-accent) !important;
+}
+body #welcome .arch-subject .subject-art {
+  display: none;
+}
+body #welcome .arch-profile-grid > .arch-subject {
+  min-height: 240px;
+  padding-right: clamp(92px, 15%, 136px) !important;
+}
+body #welcome .arch-profile-grid .subject-art {
+  display: block;
+  position: absolute;
+  inset: 12px 12px auto auto;
+  width: clamp(74px, 22%, 132px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  opacity: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+body #welcome .arch-profile-grid .subject-art::after { display: none; }
+body #welcome .arch-profile-grid .subject-art img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  mask-image: none;
+  filter: saturate(.8);
+  transform: none;
+  animation: none;
+}
+
+body #welcome .ornek-unt-counter {
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 20px;
+  box-shadow: none;
+  margin-block: 0 40px;
+}
+body #welcome .ornek-unt-counter::before,
+body #welcome .ornek-unt-counter::after,
+body #welcome .ornek-unt-counter-kicker i { display: none; }
+body #welcome .ornek-unt-counter h2 { color: var(--study-text); }
+body #welcome :is(.ornek-unt-counter-info p, .ornek-unt-counter-note, .ornek-unt-counter-pretitle, .ornek-unt-unit, .ornek-unt-clock-part span) {
+  color: var(--study-muted);
+}
+body #welcome :is(.ornek-unt-number, .ornek-unt-clock-part strong, .ornek-unt-counter-kicker) { color: var(--study-accent); }
+body #welcome .ornek-unt-counter-progress > span { background: var(--study-action); }
+body #welcome :is(.ornek-method, .arch-how, .arch-how article, .ornek-faq, .ornek-faq details, .landing-guide section, .learning-progress-panel) {
+  background: var(--study-surface) !important;
+  color: var(--study-text) !important;
+  border-color: var(--study-line) !important;
+  box-shadow: none !important;
+}
+body #welcome :is(.ornek-method p, .ornek-method li span, .arch-how p, .ornek-faq p, .landing-guide p, .arch-footer p) { color: var(--study-muted) !important; }
+body #welcome :is(.ornek-method li, .arch-how article, .ornek-faq details, .arch-footer) { border-color: var(--study-line) !important; }
+body #welcome :is(.arch-kicker, .ornek-method li b, .arch-how article > b) { color: var(--study-accent) !important; }
+body #welcome .landing-articles details { background: var(--study-raised); }
+body #welcome :is(.landing-guide select, .landing-guide textarea, .landing-guide .secondary) {
+  background: var(--study-raised);
+  color: var(--study-text);
+  border-color: var(--study-line);
+}
+body #welcome :is(.arch-footer, .landing-guide, .learning-path-links) a { color: var(--study-accent) !important; }
+body #welcome .arch-footer > img {
+  content: url("assets/ornek-wordmark-dark.svg");
+  mix-blend-mode: normal;
+}
+
+/* Subject navigation and dashboard */
+body:not(.on-welcome) > aside,
+body:not(.on-welcome) > main {
+  color: var(--study-text);
+  font-family: var(--study-body);
+}
+body:not(.on-welcome) > aside {
+  background: var(--study-surface) !important;
+  border-color: var(--study-line) !important;
+  box-shadow: none !important;
+}
+body:not(.on-welcome) > aside .logo img {
+  content: url("assets/ornek-wordmark-dark.svg");
+  mix-blend-mode: normal;
+  width: 124px !important;
+  height: 40px !important;
+}
+body:not(.on-welcome) > aside :is(.examlabel, .workspace-entry, .subject-switch-label),
+body:not(.on-welcome) .top :is(.topbrand > span, .top-help) {
+  color: var(--study-muted) !important;
+}
+body:not(.on-welcome) > aside .examlabel { margin-block: 24px; }
+body:not(.on-welcome) > aside .examlabel b { color: var(--study-text); }
+body:not(.on-welcome) > aside .examlabel small { color: var(--study-muted); }
+body:not(.on-welcome) > :is(aside, main) :is(.subject-picker summary, .subject-picker .picker-options, .language-control, .workspace-account, .ornek-settings-trigger, .ob-branch-shortcut) {
+  background: var(--study-raised) !important;
+  color: var(--study-text) !important;
+  border-color: var(--study-line) !important;
+  box-shadow: none !important;
+}
+body:not(.on-welcome) > aside :is(.picker-icon, .picker-choice.is-current),
+body:not(.on-welcome) > main .language-control button[aria-pressed=true] {
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+}
+body:not(.on-welcome) > aside :is(.subject-picker small, .picker-options p, .ob-branch-shortcut p, .ob-branch-shortcut-kicker),
+body:not(.on-welcome) > main .language-control button[aria-pressed=false] {
+  color: var(--study-muted) !important;
+}
+body:not(.on-welcome) > aside .ob-branch-shortcut strong { color: var(--study-text) !important; }
+body:not(.on-welcome) > aside .ornek-click-nav {
+  display: grid;
+  gap: 4px;
+  margin-block: 12px;
+}
+body:not(.on-welcome) > aside .ornek-click-nav .ornek-nav-link {
+  min-height: 44px !important;
+  display: grid !important;
+  grid-template-columns: 12px minmax(0, 1fr) !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px;
+  color: var(--study-muted) !important;
+  background: transparent !important;
+  font-size: .875rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+body:not(.on-welcome) > aside .ornek-click-nav .ornek-nav-link:is(.active, [aria-current=page], :hover) {
+  background: var(--study-selected) !important;
+  color: var(--study-text) !important;
+  border-color: var(--study-line) !important;
+}
+body:not(.on-welcome) > aside .line-sidebar-marker {
+  background: var(--study-action) !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50%;
+  opacity: 0;
+  transform: none !important;
+}
+body:not(.on-welcome) > aside .ornek-nav-link[aria-current=page] .line-sidebar-marker { opacity: 1; }
+body:not(.on-welcome) > aside .line-sidebar-label { transform: none !important; }
+body:not(.on-welcome) > aside .subject-picker :is(strong, summary > b, .picker-choice > b) { color: var(--study-text) !important; }
+body:not(.on-welcome) > aside :is(.hamburger, .closemenu),
+body:not(.on-welcome) > main :is(.hamburger, .top-help) {
+  color: var(--study-text) !important;
+}
+body:not(.on-welcome) > main .top {
+  border-color: var(--study-line) !important;
+  background: var(--study-canvas) !important;
+}
+body:not(.on-welcome) #app { padding-top: 20px; }
+body:not(.on-welcome) #app > :is(.page-intro, .home-heading) { margin-top: 12px; }
+body:not(.on-welcome) #app :is(.page-intro, .home-heading) h1 {
+  color: var(--study-text) !important;
+  font-size: clamp(27px, 3.5vw, 44px);
+}
+body:not(.on-welcome) #app :is(.qhero, .hero, .subject-banner, .hdq-hero, .hdq-result-hero) {
+  background: var(--study-raised) !important;
+  color: var(--study-text) !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 20px;
+  box-shadow: none !important;
+}
+body:not(.on-welcome) #app :is(.qhero, .hero, .subject-banner)::before,
+body:not(.on-welcome) #app :is(.qhero, .hero, .subject-banner)::after,
+body:not(.on-welcome) #app .hdq-hero-mark { display: none !important; }
+body:not(.on-welcome) #app :is(.qhero, .subject-banner) :is(h2, h3) { color: var(--study-text) !important; }
+body:not(.on-welcome) #app :is(.hero-copy h2 span, .home-heading h1 span, .hero-label, .ornek-chip, .eyebrow, .overline) { color: var(--study-accent) !important; }
+body:not(.on-welcome) #app .session-ticket {
+  background: var(--study-surface) !important;
+  color: var(--study-text) !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 12px;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body:not(.on-welcome) #app .session-ticket :is(span, strong) { color: var(--study-muted) !important; }
+body:not(.on-welcome) #app .session-ticket .ticket-value strong { color: var(--study-accent) !important; }
+body:not(.on-welcome) #app :is(.stat, .daily-card, .quick-session, .learning-progress-panel, .panel, .card, .draftbanner, .testtile, .testintro, .testfilter, .libraryfilters, .questionrow, .history-difficulty-notice, .physics-elite-item, .hdq-mode, .hdq-kpis > *, .hdq-review) {
+  background: var(--study-surface) !important;
+  border-color: var(--study-line) !important;
+  color: var(--study-text) !important;
+  box-shadow: none !important;
+}
+body:not(.on-welcome) #app > .learning-progress-panel {
+  margin-top: 0;
+  padding: 16px 20px;
+  border-radius: 14px;
+}
+body:not(.on-welcome) #app .learning-progress-panel h2 { font-size: 17px; }
+body:not(.on-welcome) #app .learning-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body:not(.on-welcome) #app .testintro { padding: 12px 16px; border-radius: 12px; }
+body:not(.on-welcome) #app .testfilter { padding: 8px 12px; border-radius: 12px; }
+body:not(.on-welcome) #app :is(.learning-summary strong, .stat strong, .goal-number strong) {
+  color: var(--study-text) !important;
+  font-family: var(--study-heading);
+  font-variant-numeric: tabular-nums;
+}
+body:not(.on-welcome) #app :is(.muted, .notice, .testtile > p, .testresult, .questionlabels, .questionrow p, .questionstatus, .learning-summary small, .stat small, .subject p, .subjectmeta, .daily-caption, .week-title *, .rail-note, .hero-copy > p, .subject-banner p, .quick-session p, .goal-number strong span, .goal-unit, .week-day > span, .hdq-muted, .hdq-quiet) {
+  color: var(--study-muted) !important;
+}
+body:not(.on-welcome) #app :is(.qprogress, .goal-track, .week-track, .progress, .hdq-track) {
+  background: var(--study-hover) !important;
+}
+body:not(.on-welcome) #app :is(.qprogress, .goal-track, .week-track, .progress, .hdq-track) i {
+  background: var(--study-action) !important;
+}
+body:not(.on-welcome) #app :is(.subject, .practice-links button, .textbutton, .hero-secondary) {
+  color: var(--study-muted) !important;
+  border-color: var(--study-line) !important;
+  background: transparent !important;
+}
+body:not(.on-welcome) #app :is(.subject:hover, .practice-links button:hover) {
+  color: var(--study-text) !important;
+  background: var(--study-surface) !important;
+}
+body:not(.on-welcome) #app :is(.subject h3, .quick-session h2, .qsectionhead h2) { color: var(--study-text) !important; }
+body:not(.on-welcome) #app :is(.subject-index, .teststate, .testlevels span, .quick-label, .tag, .badge) {
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+}
+body:not(.on-welcome) #app .teststate.completed {
+  background: var(--study-right-surface) !important;
+  color: var(--study-right) !important;
+}
+body:not(.on-welcome) :is(#app, dialog, .op-dialog) :is(input:not([type=radio], [type=checkbox]), select, textarea) {
+  background: var(--study-canvas) !important;
+  border-color: var(--study-line) !important;
+  color: var(--study-text) !important;
+  accent-color: var(--study-action);
+}
+body:not(.on-welcome) #app input::placeholder,
+body:not(.on-welcome) #app textarea::placeholder { color: var(--study-muted); opacity: 1; }
+body #app :is(input[type=radio], input[type=checkbox]) { accent-color: var(--study-action); }
+body:not(.on-welcome) #app :is(.qhero-actions > button:first-child, .hero > button, .subject-banner button, .oe-confirm, .oe-bank-check, .hdq-next, .check-answer, .dock-next, .pause-resume),
+body:not(.on-welcome) #app .learning-actions button:first-child,
+body:not(.on-welcome) > aside .ob-branch-shortcut button,
+body :is(.ornek-dialog, .ornek-settings-dialog) button[type=submit],
+body .oe-time-dialog .oe-confirm {
+  background: var(--study-action) !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px;
+  color: var(--study-on-action) !important;
+  box-shadow: none !important;
+}
+body:not(.on-welcome) #app :is(.qhero-actions > button:first-child, .hero > button, .subject-banner button, .oe-bank-check, .check-answer, .dock-next):hover,
+body .oe-time-dialog .oe-confirm:hover { background: var(--study-action-hover) !important; }
+body:not(.on-welcome) #app :is(.secondary, .ghost, .subtle-button, .testtile button, .subject-shortcuts button, .oe-bank-back, .oe-bank-open, .oe-bank-footer button, .pagination button, .hdq-back, .hdq-result-actions button, .learning-actions button:nth-child(n+2)) {
+  background: var(--study-raised) !important;
+  color: var(--study-accent) !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+}
+body:not(.on-welcome) #app :is(.secondary, .testtile button, .subject-shortcuts button, .oe-bank-back, .oe-bank-open, .oe-bank-footer button):hover:not(:disabled) {
+  background: var(--study-selected) !important;
+  border-color: var(--study-accent) !important;
+}
+
+/* Test, question, answers and feedback */
+body.in-question:not(.on-welcome) #app { padding-top: 0; }
+body:not(.on-welcome) #app .qroom {
+  --qr-purple: var(--study-accent);
+  --qr-ink: var(--study-text);
+  --qr-line: var(--study-line);
+  background: var(--study-canvas) !important;
+}
+body:not(.on-welcome) #app .qroom .room-top {
+  background: var(--study-surface) !important;
+}
+body:not(.on-welcome) #app .qroom .room-time small { color: var(--study-muted); }
+body:not(.on-welcome) #app .qroom .room-time > div { color: var(--study-text); }
+body:not(.on-welcome) #app .qroom .room-top .room-score {
+  background: var(--study-right-surface) !important;
+  color: var(--study-right) !important;
+}
+body:not(.on-welcome) #app .qroom :is(.dock-explain, .dock-tools, .dock-prev, .dock-index, .eliminate) {
+  background: var(--study-raised) !important;
+  color: var(--study-accent) !important;
+  border-color: var(--study-line) !important;
+}
+body:not(.on-welcome) #app .qroom .dock-ask {
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+}
+body:not(.on-welcome) #app .qroom .text-help { color: var(--study-accent) !important; }
+body .qroom :is(.room-top, .room-dock, .question-strip) button,
+body .study-sheet button { font-family: var(--study-body); }
+body .study-sheet :is(.sheet-heading, .navigator-legend) { border-color: var(--study-line) !important; }
+body .study-sheet .icon-button { color: var(--study-muted) !important; }
+body .study-sheet .navigator-filter {
+  background: var(--study-raised) !important;
+  color: var(--study-muted) !important;
+  border-color: var(--study-line) !important;
+}
+body .study-sheet .navigator-filter.active {
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+  border-color: var(--study-accent) !important;
+}
+body .sheet-backdrop, body .oe-time-overlay {
+  background: #07060bc9;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body:not(.on-welcome) > aside .side-message p { color: var(--study-muted); }
+body:not(.on-welcome) #app :is(.subject-banner .ornek-chip, .hdq-eyebrow, .hdq-question-tag, .hdq-mode-num, .hdq-toolbar strong) {
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+}
+body:not(.on-welcome) #app :is(.hero p, .oe-bank-context small, .profile-options legend, .physics-options legend, .hdq-hero p, .hdq-section-head p, .hdq-kpis span, .hdq-mode small, .hdq-topics small, .hdq-source, .hdq-result-hero p, .hdq-review article p, .hdq-progress-top, .hdq-toolbar) {
+  color: var(--study-muted) !important;
+}
+body:not(.on-welcome) #app :is(.history-difficulty-notice strong, .hdq-hero h2 em, .hdq-result-hero > span, .hdq-result-hero > strong, .hdq-result-hero > strong small, .hdq-review article span, .hdq-topics b) {
+  color: var(--study-accent) !important;
+}
+body:not(.on-welcome) #app :is(.hdq-hero h2, .hdq-section-head h2, .hdq-kpis strong, .hdq-mode strong, .hdq-topics span, .hdq-question h2, .hdq-result-hero h2, .hdq-review article h3) {
+  color: var(--study-text) !important;
+}
+body:not(.on-welcome) #app :is(.hdq-topics > button, .hdq-review article, .hdq-prompt) {
+  background: var(--study-raised) !important;
+  color: var(--study-text) !important;
+  border-color: var(--study-line) !important;
+}
+body:not(.on-welcome) #app :is(.hdq-hero-copy > button, .hdq-final-actions > button:not(.hdq-quiet)) {
+  background: var(--study-action) !important;
+  color: var(--study-on-action) !important;
+}
+body:not(.on-welcome) #app .oe-bank-feedback {
+  color: var(--study-text);
+  overflow-wrap: anywhere;
+}
+body:not(.on-welcome) #app .oe-bank-feedback:not(:empty) {
+  padding: 12px 16px;
+  background: var(--study-raised);
+  border-inline-start: 2px solid var(--study-accent);
+  border-radius: 8px;
+}
+body:not(.on-welcome) #app :is(.qpaper, .question-strip, .room-dock, .oe-bank-question, .oe-bank-context, .reading-passage, .reading-question, .history-question, .history-context, .hdq-question, .hdq-feedback, .feedback, .solution-answer) {
+  background: var(--study-surface) !important;
+  color: var(--study-text) !important;
+  border-color: var(--study-line) !important;
+  box-shadow: none !important;
+}
+body:not(.on-welcome) #app :is(.room-top, .room-dock, .room-dock-inner, .sheet-tabs, .oe-bank-footer, .reading-top) { border-color: var(--study-line) !important; }
+body:not(.on-welcome) #app :is(.room-top, .room-question, .oe-bank-question h1, .reading-question-text, .hdq-prompt, .qtext) {
+  color: var(--study-text) !important;
+}
+body:not(.on-welcome) #app :is(.room-section, .room-time, .oe-bank-meta, .oe-bank-toolbar > span, .hdq-question-tag, .hdq-hint, .reading-passage-meta, .reading-q-label, .physics-source, .oe-reasoning, .physics-short label) {
+  color: var(--study-muted) !important;
+}
+body:not(.on-welcome) #app :is(.room-option, .reading-option, .option, .hdq-choice, .reading-practice-option, .question-cell, .question-number, .question-strip button, .room-top button:not(.check-answer), .icon-button) {
+  background: var(--study-raised) !important;
+  color: var(--study-text) !important;
+  border-color: var(--study-line) !important;
+  box-shadow: none !important;
+}
+body:not(.on-welcome) #app :is(.room-option, .reading-option, .option, .hdq-choice, .reading-practice-option):hover {
+  border-color: var(--study-accent) !important;
+}
+body:not(.on-welcome) #app :is(.answer-letter, .question-number, .hdq-choice-letter, .oe-depth, .physics-depth-task) {
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+}
+body:not(.on-welcome) #app :is(.room-option, .reading-option, .option, .hdq-choice, .reading-practice-option, .question-cell, .question-number):is(.selected, .answered, .is-current, .current, .oe-state-answered, [aria-pressed=true], :has(input:checked)) {
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+  border-color: var(--study-accent) !important;
+}
+body:not(.on-welcome) #app :is(.room-option, .reading-option, .option, .hdq-choice, .question-cell, .question-number, .room-feedback, .hdq-feedback, .oe-bank-feedback, .practice-feedback):is(.correct, .good, .is-right, .is-correct, .oe-state-correct, .hdq-correct, .hdq-feedback-good) {
+  background: var(--study-right-surface) !important;
+  color: var(--study-right) !important;
+  border-color: var(--study-right) !important;
+}
+body:not(.on-welcome) #app :is(.room-option, .reading-option, .option, .hdq-choice, .question-cell, .question-number, .room-feedback, .hdq-feedback, .oe-bank-feedback, .practice-feedback):is(.wrong, .bad, .is-wrong, .oe-state-wrong, .hdq-incorrect, .hdq-feedback-bad) {
+  background: var(--study-wrong-surface) !important;
+  color: var(--study-wrong) !important;
+  border-color: var(--study-wrong) !important;
+}
+body:not(.on-welcome) #app :is(.is-right, .is-wrong, .hdq-feedback, .oe-bank-feedback) :is(strong, p, span) { color: inherit !important; }
+body:not(.on-welcome) #app .oe-bank-progress { background: var(--study-hover); }
+body:not(.on-welcome) #app .oe-bank-progress i { background: var(--study-action); }
+
+/* Account, preferences, consent and study overlays */
+body :is(.ornek-dialog, .ornek-settings-dialog, .oe-time-dialog, .op-banner, .op-dialog, .study-sheet, .reading-modal) {
+  background: var(--study-surface) !important;
+  color: var(--study-text) !important;
+  border: 1px solid var(--study-line) !important;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px #0008 !important;
+  font-family: var(--study-body);
+}
+body :is(.ornek-dialog, .ornek-settings-dialog)::backdrop { background: #07060bc9; backdrop-filter: none; }
+body :is(.ornek-dialog, .ornek-settings-dialog, .oe-time-dialog, .study-sheet, .reading-modal) :is(h2, h3, label, .os-option strong) { color: var(--study-text) !important; }
+body :is(.ornek-dialog, .ornek-settings-dialog, .oe-time-dialog, .study-sheet, .reading-modal, .op-banner, .op-dialog) :is(p, .muted, small, .os-note) {
+  color: var(--study-muted) !important;
+}
+body :is(.ornek-dialog, .ornek-settings-dialog, .op-dialog) :is(input:not([type=radio], [type=checkbox]), select, textarea) {
+  background: var(--study-canvas) !important;
+  color: var(--study-text) !important;
+  border-color: var(--study-line) !important;
+}
+body :is(.ornek-dialog, .ornek-settings-dialog, .oe-time-dialog, .op-banner, .op-dialog, .study-sheet, .reading-modal) :is(.dialog-close, .os-x, .os-reset, .os-languages button, .oe-close, .oe-time-chip, .oe-cancel, .op-button:not(.op-primary), .secondary, .sheet-tab, .assistant-prompt) {
+  background: var(--study-raised) !important;
+  color: var(--study-text) !important;
+  border-color: var(--study-line) !important;
+  box-shadow: none !important;
+}
+body :is(.oe-time-dialog .oe-time-chip.selected, .ornek-settings-dialog .os-languages button.is-active, .study-sheet .sheet-tab[aria-selected=true]) {
+  background: var(--study-selected) !important;
+  color: var(--study-accent) !important;
+  border-color: var(--study-accent) !important;
+}
+body :is(.op-banner, .op-dialog) .op-primary,
+body .ornek-settings-dialog .os-done {
+  background: var(--study-action) !important;
+  color: var(--study-on-action) !important;
+  border-color: transparent !important;
+}
+body :is(.op-banner, .op-dialog, .ornek-dialog) a,
+body .ornek-settings-dialog .os-label { color: var(--study-accent) !important; }
+body .ornek-dialog .op-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+body .ornek-dialog .op-consent input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex: 0 0 18px;
+  accent-color: var(--study-action);
+}
+body :is(.op-error, .oe-time-dialog .oe-time-error, .assistant-error) { color: var(--study-wrong) !important; }
+body .oe-time-dialog .oe-time-input { background: var(--study-canvas); color: var(--study-text); border-color: var(--study-line); }
+body .ornek-settings-dialog .os-option { border-color: var(--study-line); }
+body .ornek-settings-dialog .os-option input[type=checkbox] { background: var(--study-hover); border-color: var(--study-line); }
+body .ornek-settings-dialog .os-option input[type=checkbox]:checked { background: var(--study-action); }
+body .op-banner { max-width: 560px; }
+body .op-banner .op-actions { gap: 8px; }
+body .op-banner .op-actions button { min-height: 44px; }
+body .op-overlay { background: #07060bc9; }
+body .site-footer, body .op-footer { color: var(--study-muted); border-color: var(--study-line); }
+body .op-footer a { color: var(--study-accent); }
+body .op-footer .op-button { background: var(--study-surface); color: var(--study-text); }
+
+@media (max-width: 970px) {
+  body.on-welcome #welcome .arch-hero { gap: 24px; }
+  body.on-welcome #welcome .arch-hero h1 { font-size: clamp(38px, 6vw, 59px) !important; }
+}
+@media (max-width: 850px) {
+  body.menuopen:not(.on-welcome) > aside { z-index: 80 !important; }
+  body.on-welcome #welcome .arch-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  body.on-welcome #welcome .arch-hero h1 { max-width: 18ch; }
+}
+@media (max-width: 660px) {
+  body.on-welcome #welcome .arch-hero { padding: 24px 18px !important; }
+  body.on-welcome #welcome .arch-hero h1 { font-size: clamp(34px, 9.2vw, 50px) !important; }
+  body #welcome .arch-section-title { align-items: flex-start; }
+  body.on-welcome #welcome .arch-hero .arch-example { padding: 16px !important; }
+  body #welcome .arch-benefits { font-size: 12px; gap: 4px 12px; }
+  body #welcome .arch-facts { gap: 0; }
+  body #welcome .arch-facts > div { padding-inline: 4px; }
+  body #welcome .arch-facts span { font-size: 11px; }
+  body #welcome .arch-subject-grid,
+  body #welcome .arch-profile-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  body #welcome .arch-subject-grid > .arch-subject { min-height: 0; padding: 16px !important; }
+  body #welcome .arch-profile-grid > .arch-subject { min-height: 164px; padding-right: 94px !important; }
+  body #welcome .arch-subject-grid .arch-card-top { margin-bottom: 12px; }
+  body #welcome .arch-profile-grid .subject-art { inset: 12px 12px auto auto; width: 68px; }
+  body:not(.on-welcome, .in-question) > main .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px;
+    min-height: 68px;
+    height: auto;
+    padding-block: 6px;
+  }
+  body:not(.on-welcome) > main .topbrand { min-width: 0; gap: 4px; }
+  body:not(.on-welcome) > main .topbrand > span {
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  body:not(.on-welcome) > main .toptools { gap: 4px; }
+  body:not(.on-welcome) > main .toptools :is(.top-help, .ornek-settings-trigger, .workspace-account) {
+    min-width: 36px;
+    min-height: 44px;
+    padding-inline: 6px !important;
+  }
+  body:not(.on-welcome) > main .toptools .top-help { font-size: 0 !important; gap: 0; }
+  body:not(.on-welcome) > main .toptools .language-control { padding: 2px; }
+  body:not(.on-welcome) > main .toptools .language-control button { min-width: 29px; padding-inline: 4px; }
+  body:not(.on-welcome) #app { padding-top: 12px; }
+  body:not(.on-welcome) #app :is(.qhero-actions, .oe-bank-footer) { flex-wrap: wrap; }
+  body .op-banner { bottom: 12px; padding: 16px; }
+  body .op-banner .op-actions { flex-direction: row; }
+  body .op-banner .op-button { width: auto; flex: 1 0 auto; }
+}
+@media (min-width: 500px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-ornek-motion=off]) body #welcome .arch-hero { animation: study-arrive 200ms var(--study-ease) both; }
+}
+@keyframes study-arrive {
+  from { opacity: .8; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(button, a), body :is(button, a)::before, body :is(button, a)::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
