@@ -31,9 +31,18 @@ async function waitServer(){
    page.on('requestfailed',req=>errors.push('Failed request '+req.url().split('/').pop()));
    page.on('pageerror',err=>{errors.push(err.message);globalTrace.errors=errors.slice(-20)});
    page.on('console',msg=>{const m=msg.text();if(m.includes('Örnek boot step')){globalTrace.steps.push(m);if(globalTrace.steps.length>30)globalTrace.steps.shift();}if(msg.type()==='error'){errors.push(m);globalTrace.errors=errors.slice(-20)}});
+   let releaseBoot;
+   if(queuedSubject){
+    const bootGate=new Promise(resolve=>{releaseBoot=resolve});
+    await page.route('**/boot.js?*', async route=>{
+      await bootGate;
+      await route.continue();
+    });
+   }
    await page.goto(addr,{waitUntil:'domcontentloaded',timeout:30000});
    const startup=page.locator('#ornek-startup');
    const visible=await startup.isVisible();
+   if(queuedSubject)assert(visible,'Delayed startup must show the subject picker');
    if(visible){
     const box=await startup.boundingBox();
     assert(box&&box.x>=-1&&box.width<=395&&box.height>=700,'Mobile splash is clipped outside viewport');
@@ -42,6 +51,7 @@ async function waitServer(){
     if(queuedSubject){
       await page.locator('[data-start-subject="'+queuedSubject+'"]').click();
       assert(!/%/.test(await page.locator('#ornek-start-progress').textContent()||''),'Loading status must omit the percentage');
+      releaseBoot();
     }
    }
    try{await page.waitForFunction(selected=>{
