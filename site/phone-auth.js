@@ -4,8 +4,6 @@
  const pendingPhone=new WeakMap();
  const minInterval=60000;
  let nextSendAt=0;
- const consentKey='ornek_pending_privacy_consent';
- const consentVersion='2026-11-11-phone-auth';
  function phoneNumber(value){
   const digits=String(value||'').replace(/\D/g,'');
   const local=digits.length===10?digits:digits.length===11&&/^[78]/.test(digits)?digits.slice(1):'';
@@ -39,7 +37,6 @@
    const verify=box.querySelector('.ornek-phone-verify');
    pendingPhone.set(verify,phone);
    verify.querySelector('.ornek-phone-destination').textContent='Код +7 *** *** '+phone.slice(-4)+' нөміріне жіберілді.';
-   localStorage.setItem(consentKey,JSON.stringify({version:consentVersion,acceptedAt:new Date().toISOString()}));
    form.hidden=true;verify.hidden=false;verify.elements.otp.focus();status.textContent='';
   }catch(error){status.textContent=feedback(error)}
   finally{busy(form,false)}
@@ -54,7 +51,9 @@
   try{
    const {data,error}=await ornekSupabase.auth.verifyOtp({phone,token,type:'sms'});
    if(error)throw error;
-   if(!data?.session)throw new Error('Session was not issued.');
+   if(!data?.session?.user?.id)throw new Error('Session was not issued.');
+   rememberOrnekConsent(data.session.user.id);
+   await syncOrnekConsent(data.session.user);
    form.elements.otp.value='';
    location.reload();
   }catch(error){status.textContent=feedback(error);busy(form,false);}

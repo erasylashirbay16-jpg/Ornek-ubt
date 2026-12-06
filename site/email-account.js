@@ -10,6 +10,10 @@ async function emailAuth(form,mode){
   const email=form.elements.email.value.trim(),password=form.elements.password.value;
   const result=mode==='signup'?await ornekSupabase.auth.signUp({email,password}):await ornekSupabase.auth.signInWithPassword({email,password});
   if(result.error)throw result.error;
+  if(mode==='signup'&&result.data.user?.id){
+   rememberOrnekConsent(result.data.user.id);
+   if(result.data.session)await syncOrnekConsent(result.data.user);
+  }
   if(result.data.session){form.elements.password.value='';location.reload();return}
   status.textContent='Поштаңды тексер: тіркелуді растау хатын жібердік. Растағаннан кейін осы бетке оралып, «Кіру» батырмасын бас.';form.elements.password.value='';
  }catch(error){const messages={invalid_credentials:'Email немесе құпиясөз дұрыс емес.',email_not_confirmed:'Алдымен поштаңдағы растау сілтемесін аш.',over_email_send_rate_limit:'Хат жіберу шегіне жетті. Біраздан кейін қайта көр.',user_already_exists:'Бұл email тіркелген. «Кіру» батырмасын бас.',weak_password:'Күштірек құпиясөз таңда.'};status.textContent=messages[error.code]||'Әрекет орындалмады. Байланысты және енгізген деректерді тексеріп, қайта көр.';}
@@ -22,17 +26,49 @@ async function googleOrnekLogin(button){
  const agreed=button.closest('dialog')?.querySelector('#ornek-privacy-signup-consent');if(!agreed?.checked){const status=button.parentElement.querySelector('.google-status');status.textContent='Google арқылы кіру үшін деректерді өңдеуге келісім беріңіз.';agreed?.focus();return;}
  button.disabled=true;
  const status=button.parentElement.querySelector('.google-status');status.textContent='Google-ға бағытталуда…';
- try{const {error}=await ornekSupabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/'}});if(error)throw error;}
- catch{status.textContent='Google арқылы кіру ашылмады. Қайта көр немесе email арқылы кір.';button.disabled=false;}
+ try{sessionStorage.setItem('ornek_google_privacy_consent',String(Date.now()));
+  const {error}=await ornekSupabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/'}});if(error)throw error;}
+ catch{sessionStorage.removeItem('ornek_google_privacy_consent');status.textContent='Google арқылы кіру ашылмады. Қайта көр немесе email арқылы кір.';button.disabled=false;}
 }
 (function(){
-const VERSION='2026-11-11-phone-auth',PENDING='ornek_pending_privacy_consent';
+const VERSION='2026-11-11-phone-auth';
+const GOOGLE_PENDING='ornek_google_privacy_consent';
+const CONSENT_KEY='ornek_pending_privacy_consent:';
+const inFlight=new Map();
+
+window.rememberOrnekConsent=function(userId){
+ try{localStorage.setItem(CONSENT_KEY+userId,VERSION)}catch{}
+};
+
+window.syncOrnekConsent=function(user){
+ if(!user?.id)return Promise.resolve();
+ const key=CONSENT_KEY+user.id;
+ if(inFlight.has(key))return inFlight.get(key);
+ try{if(localStorage.getItem(key)!==VERSION)return Promise.resolve()}catch{return Promise.resolve()}
+ const write=(async()=>{
+  try{
+   const result=await ornekSupabase.from('ornek_privacy_events').insert({user_id:user.id,kind:'consent',policy_version:VERSION});
+   if(!result.error)localStorage.removeItem(key);
+  }catch{}
+ })().finally(()=>inFlight.delete(key));
+ inFlight.set(key,write);
+ return write;
+};
 async function event(kind){const {data:{user},error}=await ornekSupabase.auth.getUser();if(error||!user)throw Error('Алдымен аккаунтқа кіріңіз.');const r=await ornekSupabase.from('ornek_privacy_events').insert({user_id:user.id,kind,policy_version:VERSION});if(r.error)throw r.error;}
-window.openOrnekPrivacy=function(){const d=document.createElement('dialog');d.className='ornek-dialog';d.innerHTML=`<button class="dialog-close" aria-label="Жабу">×</button><h2>Құпиялық және деректер</h2><p>Деректер туралы сұрақтар мен өтініштер: <a href="mailto:erasylashirbay51@gmail.com">erasylashirbay51@gmail.com</a>. Өтініште құпиясөз немесе ЖСН жібермеңіз.</p><p>Email, аккаунт идентификаторы, есім және оқу нәтижелері аккаунтты жүргізу мен прогресті сақтау үшін өңделеді. Телефон арқылы тіркелсеңіз, нөміріңіз және SMS-растауға қатысты техникалық деректер де өңделеді. ЖСН мен мекенжай сұралмайды.</p><p>Авторизация мен база — Supabase, хостинг — Vercel; Google арқылы кіруді таңдасаңыз, Google қатысады. База қазір Германияда орналасқан. Қазақстандағы сақтау талаптарына сәйкестігі әлі реттелуде.</p><p><a href="/legal/privacy.html" target="_blank" rel="noopener">Құпиялық мәтіні</a> · <a href="/legal/consent.html" target="_blank" rel="noopener">Келісім шарттары</a></p><button class="secondary" id="privacy-cookies">Cookie таңдауын өзгерту</button><hr><p>Өтініш операторға база арқылы жіберіледі. Бұл батырма аккаунтты бірден жоймайды. Орындалғаны тексерілгенше өтініш күтілуде болады.</p><button class="secondary" id="privacy-withdraw">Келісімді кері қайтаруға өтініш</button><button class="secondary" id="privacy-delete">Аккаунт пен деректерді жоюға өтініш</button><p role="status" id="privacy-status"></p>`;d.querySelector('.dialog-close').onclick=()=>d.close();d.querySelector('#privacy-cookies').onclick=()=>{d.close();OrnekPrivacy.openSettings()};for(const [id,kind] of [['privacy-withdraw','withdrawal'],['privacy-delete','deletion_request']])d.querySelector('#'+id).onclick=async function(){this.disabled=true;const status=d.querySelector('#privacy-status');try{await event(kind);status.textContent='Өтініш тіркелді. Мәртебесі: қаралуда. Деректер автоматты түрде жойылған жоқ.'}catch{status.textContent='Өтініш жіберілмеді. Аккаунтқа кіріп, қайта көріңіз.';this.disabled=false}};d.onclose=()=>d.remove();document.body.append(d);d.showModal()};
+window.openOrnekPrivacy=function(){const d=document.createElement('dialog');d.className='ornek-dialog';d.innerHTML=`<button class="dialog-close" aria-label="Жабу">×</button><h2>Құпиялық және деректер</h2><p>Деректер туралы сұрақтар мен өтініштер: <a href="mailto:erasylashirbay51@gmail.com">erasylashirbay51@gmail.com</a>. Өтініште құпиясөз немесе ЖСН жібермеңіз.</p><p>Email, аккаунт идентификаторы, есім және оқу нәтижелері аккаунтты жүргізу мен прогресті сақтау үшін өңделеді. Телефон арқылы тіркелсеңіз, нөміріңіз және SMS-растауға қатысты техникалық деректер де өңделеді. ЖСН мен мекенжай сұралмайды.</p><p>Авторизация мен база — Supabase, хостинг — Vercel; Google арқылы кіруді таңдасаңыз, Google қатысады. Өндірістік дерекқордың орналасқан жері мен Қазақстандағы сақтау талаптарына сәйкестігі тексерілуі қажет.</p><p><a href="/legal/privacy.html" target="_blank" rel="noopener">Құпиялық мәтіні</a> · <a href="/legal/consent.html" target="_blank" rel="noopener">Келісім шарттары</a></p><button class="secondary" id="privacy-cookies">Cookie таңдауын өзгерту</button><hr><p>Өтініш операторға база арқылы жіберіледі. Бұл батырма аккаунтты бірден жоймайды. Орындалғаны тексерілгенше өтініш күтілуде болады.</p><button class="secondary" id="privacy-withdraw">Келісімді кері қайтаруға өтініш</button><button class="secondary" id="privacy-delete">Аккаунт пен деректерді жоюға өтініш</button><p role="status" id="privacy-status"></p>`;d.querySelector('.dialog-close').onclick=()=>d.close();d.querySelector('#privacy-cookies').onclick=()=>{d.close();OrnekPrivacy.openSettings()};for(const [id,kind] of [['privacy-withdraw','withdrawal'],['privacy-delete','deletion_request']])d.querySelector('#'+id).onclick=async function(){this.disabled=true;const status=d.querySelector('#privacy-status');try{await event(kind);status.textContent='Өтініш тіркелді. Мәртебесі: қаралуда. Деректер автоматты түрде жойылған жоқ.'}catch{status.textContent='Өтініш жіберілмеді. Аккаунтқа кіріп, қайта көріңіз.';this.disabled=false}};d.onclose=()=>d.remove();document.body.append(d);d.showModal()};
 const observer=new MutationObserver(()=>{document.querySelectorAll('dialog.ornek-dialog').forEach(d=>{if(!d.querySelector('#email-account-title')||d.dataset.privacyEnhanced)return;d.dataset.privacyEnhanced='1';const b=document.createElement('button');b.className='secondary';b.textContent='Құпиялық және деректер';b.onclick=openOrnekPrivacy;d.append(b);const c=d.querySelector('#ornek-privacy-signup-consent');if(c){const label=document.createElement('label');label.style.cssText='display:flex;gap:9px;margin:12px 0;font-size:13px';label.innerHTML='<input type="checkbox" id="ornek-adult-consent" style="width:18px;flex:none"><span>Мен 18 жасқа толдым немесе баланың заңды өкілі ретінде келісім беремін.</span>';c.closest('label').after(label)}})});observer.observe(document.body,{subtree:true,childList:true});
-function confirmConsent(root){if(!root.querySelector('#ornek-privacy-signup-consent')?.checked||!root.querySelector('#ornek-adult-consent')?.checked){const s=root.querySelector('.account-status');if(s)s.textContent='Деректерді өңдеуге келісімді және жас/заңды өкіл растауын белгілеңіз.';return false}localStorage.setItem(PENDING,JSON.stringify({version:VERSION,acceptedAt:new Date().toISOString()}));return true}
+function confirmConsent(root){if(!root.querySelector('#ornek-privacy-signup-consent')?.checked||!root.querySelector('#ornek-adult-consent')?.checked){const s=root.querySelector('.account-status');if(s)s.textContent='Деректерді өңдеуге келісімді және жас/заңды өкіл растауын белгілеңіз.';return false}return true}
 const originalEmail=emailAuth;emailAuth=async function(form,mode){if(mode==='signup'&&!confirmConsent(form.closest('dialog')))return;return originalEmail(form,mode)};
 const originalGoogle=googleOrnekLogin;googleOrnekLogin=async function(button){if(!confirmConsent(button.closest('dialog')))return;return originalGoogle(button)};
-async function syncConsent(){if(!localStorage.getItem(PENDING))return;try{await event('consent');localStorage.removeItem(PENDING)}catch{}}
-syncConsent();ornekSupabase.auth.onAuthStateChange(()=>{setTimeout(syncConsent,0)});
+ornekSupabase.auth.onAuthStateChange((authEvent,session)=>{
+ const user=session?.user;
+ if(authEvent==='SIGNED_IN'&&user?.app_metadata?.provider==='google'){
+  try{
+   const started=Number(sessionStorage.getItem(GOOGLE_PENDING));
+   sessionStorage.removeItem(GOOGLE_PENDING);
+   if(started>0&&Date.now()-started<15*60*1000)rememberOrnekConsent(user.id);
+  }catch{}
+ }
+ setTimeout(()=>syncOrnekConsent(user),0);
+});
 })();
