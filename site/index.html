@@ -12,8 +12,8 @@
 <style>
 
 /* Mobile-first startup screen: always visible before all question-bank scripts execute. */
-body.ornek-loading{margin:0;background:#f8f7fd!important;font-family:system-ui,sans-serif}
-body.ornek-loading>#ornek-startup{display:block!important;position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;background:#f8f7fd!important;color:#28243c!important;transform:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+body.ornek-loading{margin:0;background:#f3f0e8!important;font-family:system-ui,sans-serif}
+body.ornek-loading>#ornek-startup{display:block!important;position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;background:#f3f0e8!important;color:#28243c!important;transform:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 body:not(.ornek-loading)>#ornek-startup{display:none!important}
 body.ornek-loading>#boot-status{display:none!important}
 #ornek-startup,#ornek-startup *{box-sizing:border-box}
@@ -26,9 +26,9 @@ body.ornek-loading>#boot-status{display:none!important}
 #ornek-startup h1{font-size:clamp(32px,5.5vw,62px)!important;line-height:1.1!important;letter-spacing:-.055em!important;max-width:750px!important;margin:0!important;color:#27223c!important;font-weight:820!important}
 #ornek-startup h1 span{color:#7451d0}
 .ornek-start-description{max-width:610px;font-size:clamp(15px,2vw,18px);line-height:1.7;color:#675d7b;margin:23px 0 32px}
-.ornek-start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:960px}
-.ornek-start-choice{min-height:112px;padding:21px 20px!important;background:#fff!important;color:#312849!important;border:1px solid #e9e4f5!important;border-radius:17px!important;box-shadow:0 5px 18px #4d3e7c0a!important;text-align:left!important;cursor:pointer!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;transition:border-color .15s,transform .15s!important}
-.ornek-start-choice:hover,.ornek-start-choice[aria-pressed="true"]{border-color:#997bea!important;background:#f4efff!important}
+.ornek-start-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:660px}
+.ornek-start-choice{min-height:58px;padding:21px 20px!important;background:#f9f6ee!important;color:#262822!important;border:0!important;border-bottom:1px solid #ddd8d0!important;border-radius:0!important;text-align:left!important;cursor:pointer!important;display:flex!important;align-items:center;gap:12px;justify-content:space-between!important;transition:background-color .15s!important}
+.ornek-start-choice:hover,.ornek-start-choice[aria-pressed="true"]{border-color:#997bea!important;background:#e9eadf!important}
 .ornek-start-choice strong{font-size:16px;font-weight:750;line-height:1.35}
 .ornek-start-choice small{font-size:12px;color:#867d9a}
 .ornek-start-state[hidden]{display:none}
@@ -42,12 +42,10 @@ body.ornek-loading>#boot-status{display:none!important}
 .ornek-start-bar{height:66px;padding:0 20px}
 .ornek-start-suffix{display:none}
 .ornek-start-inner{padding:42px 20px 44px}
-.ornek-start-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ornek-start-choice{min-height:102px;padding:16px!important}
+.ornek-start-choice{min-height:58px;padding:16px!important}
 .ornek-start-choice strong{font-size:14px}
 .ornek-start-description{margin:17px 0 25px}
 }
-@media(max-width:360px){.ornek-start-grid{grid-template-columns:1fr}.ornek-start-choice{min-height:76px}}
 @media(prefers-reduced-motion:reduce){.ornek-start-indicator{animation:none}}
 
 #boot-status{position:fixed;top:44%;left:50%;transform:translate(-50%,-50%);z-index:100;width:min(420px,calc(100% - 32px));background:#ffffffed;border:1px solid #e8e1f5;border-radius:20px;box-shadow:0 20px 75px #63539025;line-height:1.65}
@@ -58,8 +56,6 @@ body.ornek-loading>#boot-status{display:none!important}
 </style>
 </head>
 <body class="on-welcome ornek-loading">
-<div id="ornek-lightfall" aria-hidden="true"><canvas></canvas></div>
-<!-- The original Lightfall source is retained; its GPU animation is paused to prioritize a responsive website. -->
   <aside aria-label="Негізгі навигация"><div class="logo"></div><nav></nav></aside>
   <main id="main-content"><header class="top"><div class="topbrand"></div><div class="toptools"></div></header><div id="app"></div><footer class="site-footer" data-ornek-privacy-footer></footer></main>
 <section id="ornek-startup" role="region" aria-label="Örnek сайты жүктелуде" aria-busy="true">
@@ -118,33 +114,26 @@ function loadFullSite() {
     'math-profile.css',
     'math-profile-elite-levels.css?v=20261112-math-elite-v1',
     'ornek-creative-ui.css',
-    'lightfall.css?v=1',
-    'holo-logo.css?v=2',
     'light-polish.css?v=2',
-    'lightfall-global.css?v=2',
-    'motivation-loop.css?v=3',
-    'chat-electric-border.css?v=1',
     'gemini-chat.css?v=1',
     'sidebar-click.css?v=4',
     'physics.css?v=101',
     'subject-dashboards.css?v=2',
-    'reference-type-motion.css?v=1',
     'math-typesetting.css?v=1',
     'settings.css?v=1',
     'landing-guide.css?v=1',
     'learning-path.css?v=1',
     'exam-interactions.css?v=20261113-exam-interactions-v1',
     'landing-refresh.css',
+    'interface-cleanup.css',
   ];
   const startupScripts = [
     'canonical.js',
-    'holo-logo.js?v=1',
     'supabase.js',
     'email-auth.js',
     'boot.js?v=fast-start-v8',
     'ornek-privacy.js',
     'sidebar-click.js?v=3',
-    'reference-type-motion.js?v=1',
     'math-typesetting.js?v=3',
     'settings.js?v=1',
   ];
@@ -167,21 +156,6 @@ function loadFullSite() {
     scripts.append(script);
   }
   document.body.append(scripts);
-  installChatBorder();
-}
-function installChatBorder() {
-  let requested = false;
-  const observer = new MutationObserver(loadChatBorder);
-  function loadChatBorder() {
-    if (requested || !document.querySelector('#studySheet .assistant-composer')) return;
-    requested = true;
-    observer.disconnect();
-    const script = document.createElement('script');
-    script.src = 'chat-electric-border.js?v=2';
-    document.body.append(script);
-  }
-  observer.observe(document.body, {childList: true, subtree: true});
-  loadChatBorder();
 }
 if (window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
   const paints = new PerformanceObserver(entries => {
@@ -194,15 +168,6 @@ if (window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
   requestAnimationFrame(() => requestAnimationFrame(loadFullSite));
 }
 window.setTimeout(loadFullSite, 250);
-window.addEventListener('ornek:ready', () => {
-  const loadMarquee = () => {
-    const script = document.createElement('script');
-    script.src = 'motivation-loop.js?v=3';
-    document.body.append(script);
-  };
-  if ('requestIdleCallback' in window) window.requestIdleCallback(loadMarquee, {timeout: 1500});
-  else window.setTimeout(loadMarquee, 0);
-}, {once: true});
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/ornek-home-worker.js').catch(() => {});
