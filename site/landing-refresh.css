@@ -1,157 +1,348 @@
-/* Hallmark · built: Örnek · theme: brand · redesign: restyle · hero: split practice desk */
-/* Critique · Give the sample question the full right column and keep the test action distinct from the subject shortcuts. */
-:root {
-  --landing-paper: #fefcff;
-  --landing-lilac: #f2edfc;
-  --landing-wash: #f9f6ff;
-  --landing-line: #ddd3ef;
-  --landing-ink: #24193b;
-  --landing-muted: #5f5472;
-  --landing-accent: #5c35b3;
-  --landing-focus: #6b3dd1;
-  --landing-heading: Onest, "Qadam Sans", sans-serif;
+/* The landing page uses the same violet palette as the study workspace. */
+body.on-welcome,
+body.on-welcome #welcome {
+  background: var(--ornek-night) !important;
+  color: var(--ornek-light);
 }
 
-html:has(body.on-welcome),
-body.on-welcome {
-  overflow-x: clip;
+body.on-welcome #welcome > .arch-container,
+body.on-welcome #welcome > .arch-nav.ornek-header-v3 {
+  width: min(1200px, calc(100% - 64px)) !important;
+  max-width: none !important;
+}
+
+body.on-welcome #welcome > .arch-nav.ornek-header-v3,
+body.on-welcome #welcome > .arch-nav.ornek-header-v3.ornek-nav-scrolled {
+  background: var(--ornek-night) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ornek-night-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-brand-name, .ornek-v3-mainlinks > button) {
+  color: var(--ornek-light) !important;
+}
+
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-catalog, .ornek-v3-menu-toggle, .ornek-v3-language, .ornek-settings-trigger) {
+  background: var(--ornek-night-panel) !important;
+  border: 1px solid var(--ornek-night-line) !important;
+  color: var(--ornek-light) !important;
+  box-shadow: none !important;
+}
+
+body.on-welcome #welcome .ornek-header-v3 .ornek-v3-language button {
+  color: var(--ornek-light-muted) !important;
+}
+
+body.on-welcome #welcome .ornek-header-v3 :is(.ornek-v3-mainlinks, .ornek-v3-language) > button:is(:hover, .is-current) {
+  background: var(--ornek-night-raised) !important;
+  color: var(--ornek-violet) !important;
+}
+
+body.on-welcome #welcome :is(.arch-cta, .ornek-header-v3 .ornek-v3-login, [data-open-tests], #ornek-contact [type="submit"]) {
+  background: var(--ornek-violet) !important;
+  color: var(--ornek-night) !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  min-height: 44px !important;
+  box-shadow: none !important;
+  animation: none !important;
+  transition: background-color 160ms, transform 160ms var(--ornek-ease);
+}
+
+body.on-welcome #welcome :is(.arch-cta, .ornek-header-v3 .ornek-v3-login, [data-open-tests], #ornek-contact [type="submit"]):hover {
+  background: #c4b3ff !important;
 }
 
 body.on-welcome #welcome .arch-hero {
-  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
-  align-items: stretch;
-  background: var(--landing-lilac) !important;
-  border: 1px solid var(--landing-line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .84fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px) !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: clamp(40px, 8vw, 112px) 0 clamp(40px, 6vw, 88px) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
-  padding: clamp(24px, 4vw, 56px) !important;
+  overflow: visible;
 }
 
-body.on-welcome #welcome .arch-hero::before,
-body.on-welcome #welcome .arch-hero::after,
-#welcome .arch-example .ob-demo-decoration,
-#welcome .ob-quick-label {
-  display: none;
-}
-
-#welcome .arch-hero-copy {
-  align-self: center;
-  min-width: 0;
+#welcome :is(.arch-hero, .arch-example)::before,
+#welcome :is(.arch-hero, .arch-example)::after,
+#welcome :is(.ob-demo-decoration, .ob-quick-launch, .arch-facts > p, .arch-kicker, .arch-free) {
+  display: none !important;
 }
 
 body.on-welcome #welcome .arch-hero h1 {
-  max-width: 12ch;
-  margin: 0 0 16px !important;
-  color: var(--landing-ink) !important;
-  font-family: var(--landing-heading) !important;
-  font-size: clamp(36px, 4.8vw, 68px) !important;
-  line-height: 1.06 !important;
-  letter-spacing: -.035em !important;
+  max-width: 13ch;
+  margin: 0 0 20px !important;
+  color: var(--ornek-light) !important;
+  font-family: Onest, "Ornek Geologica", sans-serif !important;
+  font-size: clamp(44px, 6.2vw, 88px) !important;
+  font-weight: 700 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.04em !important;
   overflow-wrap: break-word;
-  text-wrap: balance;
+}
+
+body.on-welcome #welcome .arch-hero h1 em {
+  color: var(--ornek-violet) !important;
+  font-weight: inherit;
 }
 
 body.on-welcome #welcome .arch-hero-copy > p {
-  max-width: 36ch;
-  color: var(--landing-muted) !important;
-  font-size: clamp(16px, 1.5vw, 18px) !important;
+  max-width: 42ch;
+  margin: 0 0 20px;
+  color: var(--ornek-light-muted) !important;
+  font-size: clamp(15px, 1.4vw, 18px) !important;
 }
 
 body.on-welcome #welcome .arch-cta {
-  min-height: 44px;
-  background: var(--landing-accent) !important;
-  color: var(--landing-paper) !important;
+  margin: 0 12px 0 0;
+  padding: 12px 18px !important;
+  gap: 16px;
+  text-decoration: none;
 }
 
-body.on-welcome #welcome .arch-cta:active,
-#welcome .arch-demo-options button:active {
-  transform: translateY(1px);
+#welcome .arch-cta > span {
+  padding: 0;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: 17px;
 }
 
-#welcome .learning-sample-link {
-  color: var(--landing-accent);
+#welcome :is(.learning-sample-link, .arch-footer a, [data-review-link]) {
+  color: var(--ornek-violet);
   text-underline-offset: .22em;
 }
 
-#welcome .arch-benefits {
-  color: var(--landing-muted);
-}
-
-body.on-welcome #welcome .arch-hero-copy .ob-quick-launch {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  backdrop-filter: none;
-}
-
-#welcome .ob-quick-buttons button {
-  min-height: 44px;
-}
+#welcome .learning-sample-link { margin-inline: 0; }
+#welcome .arch-benefits { color: var(--ornek-light-muted); font-size: 12px; gap: 12px 16px; }
 
 body.on-welcome #welcome .arch-hero .arch-example {
   width: 100%;
   max-width: none;
   margin: 0;
   padding: clamp(20px, 3vw, 36px) !important;
-  border: 1px solid var(--landing-line);
-  border-radius: 16px;
-  background: var(--landing-paper) !important;
-  color: var(--landing-ink);
+  background: var(--ornek-night-panel) !important;
+  border: 1px solid var(--ornek-night-line) !important;
+  border-radius: 24px !important;
   box-shadow: none !important;
   transform: none !important;
+  color: var(--ornek-light);
 }
 
 #welcome .arch-example-top {
-  color: var(--landing-accent);
-  font-size: .875rem;
-  font-weight: 650;
+  color: var(--ornek-violet) !important;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-#welcome .arch-example h2 {
-  margin: 16px 0 24px;
-  color: var(--landing-ink);
-  font-size: clamp(19px, 2.1vw, 27px);
-  line-height: 1.3;
+body.on-welcome #welcome .arch-example h2 {
+  margin: 16px 0 20px;
+  color: var(--ornek-light) !important;
+  font-size: clamp(20px, 2.25vw, 30px) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
   overflow-wrap: break-word;
 }
 
-#welcome .arch-demo-options button:not(.correct, .incorrect) {
-  background: var(--landing-wash);
-  color: var(--landing-ink);
-  border-color: var(--landing-line);
+#welcome .arch-demo-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
-#welcome .arch-demo-options button:is(.correct, .incorrect) {
-  border-width: 2px;
+body.on-welcome #welcome .arch-demo-options button {
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px !important;
+  border: 1px solid var(--ornek-night-line) !important;
+  border-radius: 12px !important;
+  background: var(--ornek-night-raised) !important;
+  color: var(--ornek-light) !important;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 160ms, background-color 160ms, transform 160ms var(--ornek-ease);
+}
+
+#welcome .arch-demo-options button > span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  border-radius: 7px;
+  background: var(--ornek-night) !important;
+  color: inherit !important;
+}
+
+body.on-welcome #welcome .arch-demo-options button:hover {
+  border-color: var(--ornek-violet) !important;
+}
+
+body.on-welcome #welcome .arch-demo-options button.correct {
+  color: #a6f2cf !important;
+  background: #172f29 !important;
+  border-color: #70d9b0 !important;
+}
+
+body.on-welcome #welcome .arch-demo-options button.incorrect {
+  color: #ffd0d7 !important;
+  background: #391f2a !important;
+  border-color: #ee9dac !important;
 }
 
 #welcome #arch-demo-feedback {
-  min-height: 3em;
-  color: var(--landing-muted);
-  font-size: .875rem;
+  min-height: 2.8em;
+  color: var(--ornek-light-muted);
+  font-size: 13px;
 }
 
-#welcome .arch-category {
-  color: var(--landing-muted);
-  font-size: .875rem;
-  letter-spacing: normal;
+#welcome .arch-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  border-block: 1px solid var(--ornek-night-line);
 }
 
-body.on-welcome #welcome :is(a, button, select, summary, textarea, input):focus-visible {
-  outline: 3px solid var(--landing-focus) !important;
+#welcome .arch-facts > div { display: grid; gap: 4px; padding: 20px 16px; }
+#welcome .arch-facts > div + div { border-inline-start: 1px solid var(--ornek-night-line); }
+#welcome .arch-facts strong { color: var(--ornek-light); font: 600 clamp(24px, 3vw, 42px)/1 Onest, sans-serif; font-variant-numeric: tabular-nums; }
+#welcome .arch-facts span { color: var(--ornek-light-muted); max-width: none; font-size: 13px; }
+
+body.on-welcome #welcome #arch-subjects { padding-top: clamp(40px, 6vw, 84px); }
+#welcome .arch-section-title { padding: 0 0 24px; }
+#welcome .arch-section-title h2 { margin: 0; }
+#welcome :is(.arch-section-title > p, .arch-category, .arch-how article p, .ornek-method p, .ornek-method li span, .ornek-faq details p) {
+  color: var(--ornek-light-muted) !important;
+}
+#welcome .arch-category { font-size: 14px; letter-spacing: 0 !important; }
+
+body.on-welcome #welcome .arch-subject-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body.on-welcome #welcome .arch-profile-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.on-welcome #welcome .arch-subject {
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: var(--ornek-night-panel) !important;
+  border: 1px solid var(--ornek-night-line) !important;
+  border-radius: 20px !important;
+  color: var(--ornek-light) !important;
+  box-shadow: none !important;
+  animation: none !important;
+  transition: border-color 160ms, transform 160ms var(--ornek-ease);
+}
+
+body.on-welcome #welcome .arch-subject:hover {
+  border-color: var(--ornek-violet) !important;
+  transform: translateY(-2px);
+}
+
+#welcome .arch-subject .subject-art {
+  aspect-ratio: 2.25;
+  background: var(--ornek-night-raised);
+}
+
+#welcome .arch-subject .subject-art img { animation: none !important; }
+#welcome .arch-profile-grid .arch-subject .subject-art img { object-fit: cover !important; }
+
+#welcome .arch-subject h3 {
+  min-width: 0;
+  padding: 20px 20px 0;
+  color: var(--ornek-light) !important;
+  font: 600 clamp(19px, 2vw, 25px)/1.25 Onest, sans-serif !important;
+  overflow-wrap: break-word;
+}
+#welcome .arch-subject p { padding: 8px 20px 16px; color: var(--ornek-light-muted) !important; }
+#welcome .arch-subject .arch-card-top { display: none; }
+#welcome .arch-subject .arch-card-bottom {
+  margin: auto 20px 0;
+  padding: 12px 0 16px;
+  border-color: var(--ornek-night-line);
+  color: var(--ornek-violet);
+}
+
+#welcome :is(.arch-how, .ornek-faq) {
+  margin: 0;
+  padding-block: clamp(36px, 6vw, 76px);
+  border-block-start: 1px solid var(--ornek-night-line);
+}
+#welcome .ornek-method {
+  margin: clamp(32px, 5vw, 64px) 0;
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid var(--ornek-night-line);
+  border-radius: 24px;
+  background: var(--ornek-night-raised);
+}
+#welcome :is(.ornek-method li, .arch-how article, .ornek-faq details) { border-color: var(--ornek-night-line); }
+#welcome :is(.ornek-method li b, .arch-how article > b) { color: var(--ornek-violet); font-variant-numeric: tabular-nums; }
+
+body.on-welcome #welcome :is(.arch-how h2, .arch-section-title h2, .ornek-method h2, .ornek-faq h2, .landing-guide h2) {
+  color: var(--ornek-light);
+  font-family: Onest, "Ornek Geologica", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+#welcome :is(.learning-progress-panel, .landing-guide section, .landing-guide .landing-guide-cta) {
+  background: var(--ornek-night-panel);
+  border-color: var(--ornek-night-line);
+  color: var(--ornek-light);
+}
+
+#welcome :is(.landing-articles details, .landing-guide select, .landing-guide textarea) {
+  background: var(--ornek-night-raised);
+  border-color: var(--ornek-night-line);
+  color: var(--ornek-light);
+}
+
+#welcome .arch-footer { border-color: var(--ornek-night-line); }
+#welcome .arch-footer p { color: var(--ornek-light-muted); }
+#welcome .arch-footer .ornek-uploaded-logo { content: url(/assets/ornek-wordmark-dark.svg); mix-blend-mode: normal; }
+
+body.on-welcome #welcome :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ornek-violet) !important;
   outline-offset: 3px;
 }
 
 @media (max-width: 850px) {
+  body.on-welcome #welcome > .arch-container,
+  body.on-welcome #welcome > .arch-nav.ornek-header-v3 {
+    width: calc(100% - 32px) !important;
+  }
+
   body.on-welcome #welcome .arch-hero {
     grid-template-columns: minmax(0, 1fr);
+    padding-block: 40px !important;
   }
+
+  body.on-welcome #welcome .arch-hero h1 { font-size: clamp(38px, 9vw, 62px) !important; }
+}
+
+@media (max-width: 640px) {
+  body.on-welcome #welcome :is(.arch-subject-grid, .arch-profile-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #welcome .arch-facts > div { padding: 14px 8px; }
+  #welcome .arch-facts span { font-size: 11px; }
+  #welcome .arch-benefits { margin-top: 12px; }
+  #welcome .arch-subject .subject-art { aspect-ratio: 2.45; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.on-welcome #welcome .arch-hero,
-  body.on-welcome #welcome .arch-hero *,
-  body.on-welcome #welcome .arch-subject {
-    animation: none !important;
-    transition: none !important;
-  }
+  #welcome *, #welcome *::before, #welcome *::after { animation: none !important; transition: none !important; }
 }

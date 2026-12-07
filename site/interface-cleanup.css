@@ -1,78 +1,225 @@
-/* Flat, opaque surfaces for the reading and practice experience. */
+/* Study surfaces stay light for long reading sessions, with a dark navigation rail. */
 :root {
-  --study-paper: #f3f0e8;
-  --study-surface: #f9f6ee;
-  --study-line: #d6d2c7;
-  --study-ink: #252921;
-  --study-muted: #4f554a;
-  --study-accent: #395449;
+  --ink: var(--ornek-ink);
+  --muted: var(--ornek-muted);
+  --line: var(--ornek-line);
+  --canvas: var(--ornek-paper);
+  --surface: var(--ornek-white);
+  --purple: var(--ornek-action);
+  --purple-hover: #4a2b98;
+  --lavender: var(--ornek-selected);
+  --q-focus: var(--ornek-action);
 }
 
-html body,
-html body.on-welcome,
-html body:not(.on-welcome) {
-  background: var(--study-paper) !important;
-  color: var(--study-ink);
+html body:not(.on-welcome, .ornek-loading) {
+  background: var(--ornek-paper) !important;
+  color: var(--ornek-ink);
 }
 
-body.on-welcome #welcome > :is(.arch-nav, .welcome-nav).ornek-header-v3,
-body.on-welcome #welcome > :is(.arch-nav, .welcome-nav).ornek-header-v3.ornek-nav-scrolled,
-body.on-welcome #welcome .arch-hero,
-body.on-welcome #welcome .arch-hero .arch-example,
-body #welcome .arch-subject,
-body #welcome .arch-subject:hover {
-  background: var(--study-surface) !important;
-  border-color: var(--study-line) !important;
-  border-radius: 4px !important;
+body:not(.on-welcome) > aside {
+  background: var(--ornek-night-panel) !important;
+  color: var(--ornek-light);
+  border-color: var(--ornek-night-line) !important;
+  scrollbar-color: var(--ornek-night-line) var(--ornek-night-panel);
+}
+
+body:not(.on-welcome) > aside .ornek-uploaded-logo {
+  content: url(/assets/ornek-wordmark-dark.svg);
+  mix-blend-mode: normal;
+}
+
+body > aside :is(.examlabel, .navgroup, .subject-switch-label, .examlabel small, .line-sidebar-index) {
+  color: var(--ornek-light-muted) !important;
+}
+
+body > aside :is(.examlabel b, nav button.ornek-nav-link) {
+  color: var(--ornek-light) !important;
+}
+
+body > aside nav .ornek-click-nav button.ornek-nav-link:is(:hover, .active, [aria-current="page"]) {
+  background: var(--ornek-night-raised) !important;
+  color: var(--ornek-violet) !important;
+}
+
+body > aside nav .ornek-click-nav .line-sidebar-marker {
+  background: var(--ornek-violet);
+}
+
+body > aside :is(.subject-picker summary, .picker-options, #subject-switch) {
+  background: var(--ornek-night-raised);
+  border-color: var(--ornek-night-line);
+  color: var(--ornek-light);
+}
+
+body > aside .subject-picker small { color: var(--ornek-light-muted); }
+body > aside .picker-options button { color: var(--ornek-light) !important; }
+body > aside .picker-options button:is(:hover, .is-current) {
+  background: var(--ornek-night-panel) !important;
+  color: var(--ornek-violet) !important;
+}
+
+body > aside :is(button, a, select, summary):focus-visible {
+  outline: 2px solid var(--ornek-violet) !important;
+  outline-offset: 2px;
+}
+
+body:not(.on-welcome) > main > .top {
+  border-bottom: 1px solid var(--ornek-line);
+}
+
+body:not(.on-welcome) #app :is(.home-heading h1, .page-intro h1, .hero-copy h2, .subject-banner h2, .qsectionhead h2) {
+  font-family: Onest, "Ornek Geologica", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+body:not(.on-welcome) #app :is(.qhero, .subject-banner, .page-intro + .hero) {
+  background: var(--ornek-night-raised) !important;
+  color: var(--ornek-light) !important;
+  border-radius: 20px;
+  border-color: var(--ornek-night-line) !important;
   box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  transform: none !important;
 }
 
-body.on-welcome #welcome .arch-hero {
-  --landing-ink: var(--study-ink);
-  --landing-muted: var(--study-muted);
-  --landing-accent: var(--study-accent);
-  --landing-wash: var(--study-paper);
-  --landing-line: var(--study-line);
-  --landing-focus: var(--study-accent);
+body:not(.on-welcome) #app :is(.qhero, .subject-banner, .page-intro + .hero) :is(h2, h2 span, p, .hero-label) {
+  color: var(--ornek-light) !important;
 }
 
-body.on-welcome #welcome .arch-hero h1 em {
-  color: var(--study-accent) !important;
+body:not(.on-welcome) #app :is(.qhero, .subject-banner) :is(.hero-primary, .primary, .secondary, .subtle-button, .qhero-actions button, button) {
+  background: var(--ornek-white) !important;
+  color: var(--ornek-action) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
-body #welcome .arch-subject-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 0 !important;
+body:not(.on-welcome) #app :is(.learning-summary, .stat, .daily-card, .quick-session, .libraryfilters, .questionrow, .testtile, .testintro, .filterbar, .emptylibrary, .test-empty) {
+  background: var(--ornek-white);
+  color: var(--ornek-ink);
+  border-color: var(--ornek-line);
+  border-radius: 16px;
+  box-shadow: none;
 }
 
-body #welcome .arch-subject-grid > .arch-subject {
-  grid-column: auto !important;
-  min-height: auto !important;
-  border-width: 0 0 1px !important;
-  border-radius: 0 !important;
+body:not(.on-welcome) #app :is(.learning-summary strong, .goal-number strong, .stat strong, .room-time, .testresult) {
+  font-variant-numeric: tabular-nums;
 }
 
-body #welcome .arch-subject-grid > .arch-subject:hover {
-  background: #eceee3 !important;
+body:not(.on-welcome) #app :is(.subjectgrid > .subject, .practice-links > button) {
+  background: var(--ornek-white) !important;
+  color: var(--ornek-ink) !important;
+  border: 1px solid var(--ornek-line) !important;
+  border-radius: 16px;
+  box-shadow: none !important;
+}
+
+body:not(.on-welcome) #app :is(.subjectgrid > .subject, .practice-links > button):hover {
+  border-color: var(--ornek-action) !important;
+}
+
+body:not(.on-welcome) #app :is(.subjectmeta, .daily-caption, .goal-unit, .week-title, .rail-note, .questionlabels, .emptylibrary p) {
+  color: var(--ornek-muted);
+}
+
+body:not(.on-welcome) #app :is(.qprogress, .goal-track) {
+  background: var(--ornek-selected);
+}
+
+body:not(.on-welcome) #app :is(.qprogress, .goal-track) > i {
+  background: var(--ornek-action);
+}
+
+body:not(.on-welcome) .qroom {
+  --qr-purple: var(--ornek-action);
+  --qr-ink: var(--ornek-ink);
+  --qr-line: var(--ornek-line);
+  background: var(--ornek-paper);
+}
+
+body:not(.on-welcome) .qroom :is(.room-top, .room-dock, .qpaper.panel) {
+  background: var(--ornek-white);
+  border-color: var(--ornek-line);
+  color: var(--ornek-ink);
+  box-shadow: none;
+}
+
+body:not(.on-welcome) .qroom .room-question {
+  color: var(--ornek-ink);
+}
+
+body:not(.on-welcome) .qroom .room-option {
+  border-radius: 12px;
+  transition: background-color 160ms, border-color 160ms;
+}
+
+body:not(.on-welcome) .qroom :is(.room-time, .room-score) {
+  font-variant-numeric: tabular-nums;
+}
+
+body :is(.ornek-dialog, .oe-time-dialog, .ornek-settings-dialog) {
+  border-color: var(--ornek-line);
+}
+
+body .ornek-dialog :is(input, select, textarea) {
+  border-color: var(--ornek-line);
+}
+
+body :is(#app, .ornek-dialog, .study-sheet, .oe-time-dialog, .ornek-settings-dialog) :is(button, input, select, textarea, summary, a):focus-visible {
+  outline: 2px solid var(--ornek-action) !important;
+  outline-offset: 3px;
 }
 
 body .ornek-star-border::before,
-body .ornek-star-border::after,
-body #welcome .ob-demo-decoration {
+body .ornek-star-border::after {
   content: none !important;
 }
 
-body #welcome .arch-subject:hover,
-body #welcome .arch-cta:hover,
-body #welcome .ob-quick-buttons button:hover {
-  animation: none !important;
+.op-banner, .op-dialog {
+  --op-primary: var(--ornek-action);
+  --op-text: var(--ornek-ink);
+  --op-muted: var(--ornek-muted);
+  --op-border: var(--ornek-line);
 }
 
-body :is(button, input, select, textarea, summary, a):focus-visible {
-  outline: 2px solid var(--study-accent);
-  outline-offset: 3px;
+.op-banner { box-shadow: 0 12px 40px #0c0b1238; }
+.op-button.op-primary:hover { background: var(--purple-hover); }
+.op-button:focus-visible { outline-color: var(--ornek-action); }
+
+@media (max-width: 650px) {
+  body:not(.on-welcome) > main > .top {
+    height: auto;
+    min-height: 64px;
+    padding-block: 8px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  body:not(.on-welcome) > main > .top .toptools {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .op-banner {
+    bottom: 12px;
+    padding: 16px;
+  }
+
+  .op-banner .op-actions {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .op-banner .op-button {
+    width: auto;
+    min-height: 44px;
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.on-welcome) :is(#app, aside, .study-sheet) * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

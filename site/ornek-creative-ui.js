@@ -287,138 +287,6 @@
 })();
 
 
-/* Örnek Countdown Counter: animated days to the planning date for main 2027 UNT.
-   2027-05-10 is a planning reference, not a confirmed 2027 NTC announcement.
-   Uses Asia/Almaty calendar date. */
-(() => {
-  "use strict";
-  const TARGET_YEAR = 2027;
-  const TARGET_MONTH = 5;
-  const TARGET_DAY = 10;
-  const MS_PER_DAY = 86400000;
-  const TARGET_MS = Date.parse("2027-05-10T00:00:00+05:00");
-  let activeNumber = null;
-  let shownDays = null;
-  let animation = 0;
-  const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-
-  function timeToUNT() {
-    // Midnight on 10 May 2027 in Kazakhstan (UTC+5).
-    const remaining = Math.max(0, TARGET_MS - Date.now());
-    const seconds = Math.ceil(remaining / 1000);
-    return {
-      days: Math.floor(seconds / 86400),
-      hours: Math.floor(seconds % 86400 / 3600),
-      minutes: Math.floor(seconds % 3600 / 60),
-      seconds: seconds % 60,
-      started: remaining === 0
-    };
-  }
-
-  function animateTo(node, value, force = false) {
-    if (!node || !node.isConnected) return;
-    if (shownDays === value && !force) return;
-    cancelAnimationFrame(animation);
-    const oldValue = Number(node.textContent.replace(/\s/g, ""));
-    const start = Number.isFinite(oldValue) && node.textContent.trim() !== "—"
-      ? oldValue
-      : Math.max(0, value - 25);
-    shownDays = value;
-    node.setAttribute("aria-label", value + " күн қалды");
-    if (prefersReducedMotion?.matches) {
-      node.textContent = String(value);
-      return;
-    }
-    const started = performance.now();
-    const duration = 1050;
-    const easeOut = n => 1 - Math.pow(1 - n, 4);
-    function tick(now) {
-      if (!node.isConnected) return;
-      const t = Math.min(1, (now - started) / duration);
-      node.textContent = String(Math.round(start + (value - start) * easeOut(t)));
-      if (t < 1) animation = requestAnimationFrame(tick);
-      else node.textContent = String(value);
-    }
-    animation = requestAnimationFrame(tick);
-  }
-
-  function updateCounter(force = false) {
-    const node = document.querySelector("#ornek-unt-days-number");
-    if (!node) return;
-    if (activeNumber !== node) {
-      activeNumber = node;
-      shownDays = null;
-      force = true;
-    }
-    const time = timeToUNT();
-    animateTo(node, time.days, force);
-    const card = node.closest(".ornek-unt-counter");
-    if (!card) return;
-    card.dataset.started = time.started ? "true" : "false";
-    for (const part of ["hours", "minutes", "seconds"]) {
-      const field = card.querySelector('[data-unt-part="' + part + '"]');
-      if (!field) continue;
-      const value = String(time[part]).padStart(2, "0");
-      if (field.textContent !== value) field.textContent = value;
-    }
-  }
-
-  function attachCounter() {
-    const root = document.getElementById("welcome");
-    if (!root || !document.body.classList.contains("on-welcome")) return;
-    if (root.querySelector(".ornek-unt-counter")) {
-      updateCounter();
-      return;
-    }
-    const hero = root.querySelector(".arch-hero, .welcome-hero");
-    if (!hero) return;
-    const card = document.createElement("section");
-    card.className = "ornek-unt-counter";
-    card.setAttribute("aria-label", "2027 жылғы негізгі ҰБТ-ға дейінгі күндер");
-    card.innerHTML = [
-      '<div class="ornek-unt-counter-info">',
-      '<span class="ornek-unt-counter-kicker"><i aria-hidden="true"></i> ÖRNEK · ҰБТ 2027</span>',
-      '<h2>Мақсатқа бір күн жақындадың.</h2>',
-      '<p>Негізгі ҰБТ басталатын жоспарлы күнге дейін</p>',
-      '<span class="ornek-unt-counter-note">10 мамыр 2027 — есептік бағдар. 2027 жылғы ресми кесте жарияланбаған.</span>',
-      '</div>',
-      '<div class="ornek-unt-counter-value">',
-      '<span class="ornek-unt-counter-pretitle">ДАЙЫНДЫҚ УАҚЫТЫ</span>',
-      '<div class="ornek-unt-numberline">',
-      '<strong class="ornek-unt-number" id="ornek-unt-days-number" aria-label="Қалған күндер" aria-live="off">—</strong>',
-      '<span class="ornek-unt-unit">КҮН<br>ҚАЛДЫ</span>',
-      '</div>',
-      '<div class="ornek-unt-clock" role="timer" aria-label="Қалған сағат, минут және секунд" aria-live="off">',
-      '<div class="ornek-unt-clock-part"><strong data-unt-part="hours">00</strong><span>САҒАТ</span></div>',
-      '<span class="ornek-unt-clock-colon" aria-hidden="true">:</span>',
-      '<div class="ornek-unt-clock-part"><strong data-unt-part="minutes">00</strong><span>МИНУТ</span></div>',
-      '<span class="ornek-unt-clock-colon" aria-hidden="true">:</span>',
-      '<div class="ornek-unt-clock-part"><strong data-unt-part="seconds">00</strong><span>СЕКУНД</span></div>',
-      '</div>',
-      '<div class="ornek-unt-counter-progress"><span></span></div>',
-      '</div>'
-    ].join("");
-    hero.insertAdjacentElement("afterend", card);
-    updateCounter();
-  }
-
-  if (typeof renderWelcome === "function") {
-    const originalRender = renderWelcome;
-    renderWelcome = function () {
-      const output = originalRender.apply(this, arguments);
-      attachCounter();
-      return output;
-    };
-  }
-  attachCounter();
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) updateCounter();
-  });
-  window.addEventListener("pageshow", () => updateCounter());
-  window.setInterval(() => updateCounter(), 250);
-})();
-
-
 /* Scroll glass navigation v2 — screenshot repair.
    Keep the header light, use a transparent SVG wordmark, and offset section anchors. */
 (() => {
@@ -743,13 +611,11 @@
     // card directory, which previously pushed the introduction >850px down.
     if (container.firstElementChild !== hero) container.prepend(hero);
 
-    const counter = container.querySelector(":scope > .ornek-unt-counter");
     const facts = container.querySelector(":scope > .arch-facts");
     const subjects = container.querySelector(":scope > #arch-subjects");
-    if (counter && hero.nextElementSibling !== counter) hero.after(counter);
-    if (facts && (counter || hero).nextElementSibling !== facts) (counter || hero).after(facts);
-    if (subjects && (facts || counter || hero).nextElementSibling !== subjects)
-      (facts || counter || hero).after(subjects);
+    if (facts && hero.nextElementSibling !== facts) hero.after(facts);
+    if (subjects && (facts || hero).nextElementSibling !== subjects)
+      (facts || hero).after(subjects);
 
     // The boot placeholder was in normal document flow and left a 142px
     // empty band above the sticky navigation until every script had loaded.

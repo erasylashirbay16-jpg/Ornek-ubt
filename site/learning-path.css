@@ -45,24 +45,71 @@
 }
 body.public-subject {
   margin: 0;
-  background: #f8f6ff;
-  color: #28213a;
-  font: 1rem/1.65 system-ui, sans-serif;
+  background: var(--ornek-paper);
+  color: var(--ornek-ink);
+  font: 1rem/1.7 "Ornek Golos", sans-serif;
 }
 .public-subject .public-wrap {
-  width: min(720px, calc(100% - 32px));
+  width: min(800px, calc(100% - 32px));
   margin-inline: auto;
 }
-.public-subject header { padding: 20px 0; }
-.public-subject header a { color: #473083; font-size: 1.5rem; font-weight: 800; }
-.public-subject nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-.public-subject h1 { font-size: clamp(1.9rem, 6vw, 3.2rem); line-height: 1.12; }
+.public-subject .public-header {
+  padding: 16px 0;
+  background: var(--ornek-night);
+}
+.public-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.public-header a:focus-visible { outline-color: var(--ornek-violet) !important; }
+.public-subject main { padding-block: clamp(24px, 5vw, 64px); }
+.public-subject nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  color: var(--ornek-muted);
+}
+.public-subject nav a { color: var(--ornek-action); }
+.public-subject article {
+  padding: clamp(20px, 5vw, 48px);
+  background: var(--ornek-white);
+  border: 1px solid var(--ornek-line);
+  color: var(--ornek-ink);
+}
+.public-subject :is(h1, h2) {
+  margin: 0 0 16px;
+  font-family: Onest, "Ornek Golos", sans-serif;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+.public-subject h1 { font-size: clamp(1.9rem, 6vw, 3.3rem); }
+.public-subject h2 { margin-top: 24px; font-size: clamp(1.25rem, 3vw, 1.75rem); }
+.public-subject p { max-width: 66ch; }
+.public-subject details {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--ornek-selected);
+}
+.public-subject summary {
+  min-height: 44px;
+  cursor: pointer;
+  align-content: center;
+  color: var(--ornek-action);
+}
 .public-subject .public-action {
   display: inline-block;
   padding: 12px 18px;
-  margin: 5px 8px 5px 0;
-  border-radius: 10px;
-  background: #633ac3;
-  color: #fff;
-  font-weight: 700;
+  margin: 12px 8px 0 0;
+  border-radius: 12px;
+  background: var(--ornek-action);
+  color: var(--ornek-white);
+  font-weight: 600;
+  text-underline-offset: .2em;
+}
+.public-subject :is(a, summary):focus-visible {
+  outline: 2px solid var(--ornek-action);
+  outline-offset: 3px;
 }
