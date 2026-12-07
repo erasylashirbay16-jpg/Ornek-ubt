@@ -4,19 +4,19 @@
 <meta name="google-site-verification" content="HSNRlMGRoSz6GDTbPRlrTB704zaKaTCpY3yAzv9FnKA" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0c0b12">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Өрнек — физика, бейіндік математика, Қазақстан тарихы, математикалық және оқу сауаттылығынан ҰБТ-ға дайындық. Түсіндірмелі тапсырмалар, тест нұсқалары және жеке аккаунт.">
   <title>Өрнек — ҰБТ-ға дайындық</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/ornek-favicon.png?v=20261110">
 <link rel="canonical" href="https://ornek-ubt.vercel.app/">
-  <link rel="stylesheet" href="/ornek-theme.css?v=1">
+  <link rel="stylesheet" href="/ornek-theme.css?v=2">
 <style>
 
 /* Keep the subject picker usable before the question banks are ready. */
 body.ornek-loading {
   margin: 0;
   font-family: "Ornek Golos", sans-serif;
-  background: var(--ornek-night) !important;
+  background: var(--ornek-white) !important;
 }
 body.ornek-loading > #ornek-startup {
   position: fixed;
@@ -24,8 +24,8 @@ body.ornek-loading > #ornek-startup {
   z-index: 2147483000;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--ornek-night);
-  color: var(--ornek-light);
+  background: var(--ornek-white);
+  color: var(--ornek-ink);
 }
 body:not(.ornek-loading) > #ornek-startup,
 body.ornek-loading > #boot-status,
@@ -41,7 +41,7 @@ body.ornek-loading > #boot-status,
   min-height: 78px;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--ornek-night-line);
+  border-bottom: 1px solid var(--ornek-line);
 }
 .ornek-start-mark { display: flex; align-items: center; gap: 12px; }
 .ornek-start-inner {
@@ -54,25 +54,25 @@ body.ornek-loading > #boot-status,
 #ornek-startup h1 {
   max-width: 13ch;
   margin: 0 0 20px;
-  color: var(--ornek-light);
+  color: var(--ornek-ink);
   font: 700 clamp(44px, 6.2vw, 88px)/1.02 Onest, "Ornek Golos", sans-serif !important;
   letter-spacing: -.04em;
   overflow-wrap: break-word;
 }
-#ornek-startup h1 span { color: var(--ornek-violet); }
+#ornek-startup h1 span { color: var(--ornek-action); }
 .ornek-start-description {
   max-width: 42ch;
   margin: 0;
-  color: var(--ornek-light-muted);
+  color: var(--ornek-muted);
   font-size: clamp(15px, 1.4vw, 18px);
   line-height: 1.65;
 }
 .ornek-start-grid {
   display: grid;
   padding: 12px;
-  border: 1px solid var(--ornek-night-line);
+  border: 1px solid var(--ornek-line);
   border-radius: 24px;
-  background: var(--ornek-night-panel);
+  background: var(--ornek-tint);
 }
 .ornek-start-choice {
   display: flex;
@@ -85,31 +85,31 @@ body.ornek-loading > #boot-status,
   border: 1px solid transparent;
   border-radius: 10px;
   background: transparent;
-  color: var(--ornek-light);
+  color: var(--ornek-ink);
   cursor: pointer;
 }
 .ornek-start-choice:hover,
 .ornek-start-choice[aria-pressed="true"] {
-  border-color: var(--ornek-violet);
-  background: var(--ornek-night-raised);
+  border-color: var(--ornek-action);
+  background: var(--ornek-selected);
 }
 .ornek-start-choice strong { font-size: 15px; font-weight: 600; }
-.ornek-start-choice small { font-size: 12px; color: var(--ornek-light-muted); text-align: end; }
-#ornek-startup button:focus-visible { outline: 2px solid var(--ornek-violet); outline-offset: 2px; }
+.ornek-start-choice small { font-size: 12px; color: var(--ornek-muted); text-align: end; }
+#ornek-startup button:focus-visible { outline: 2px solid var(--ornek-action); outline-offset: 2px; }
 .ornek-start-state {
   display: flex;
   align-items: center;
   gap: 12px;
   margin: 16px 0 0;
-  color: var(--ornek-light-muted);
+  color: var(--ornek-muted);
   font-size: 14px;
 }
 .ornek-start-indicator {
   flex: none;
   width: 16px;
   height: 16px;
-  border: 2px solid var(--ornek-night-line);
-  border-top-color: var(--ornek-violet);
+  border: 2px solid var(--ornek-line);
+  border-top-color: var(--ornek-action);
   border-radius: 50%;
   animation: ornek-early-spin .9s linear infinite;
 }
@@ -123,8 +123,8 @@ body.ornek-loading > #boot-status,
   padding: 10px 16px;
   border: 0;
   border-radius: 12px;
-  background: var(--ornek-violet);
-  color: var(--ornek-night);
+  background: var(--ornek-action);
+  color: var(--ornek-white);
   cursor: pointer;
 }
 @media (max-width: 850px) {
@@ -143,14 +143,14 @@ body.ornek-loading > #boot-status,
   z-index: 100;
   width: min(420px, calc(100% - 32px));
   padding: 28px;
-  border: 1px solid var(--ornek-night-line);
+  border: 1px solid var(--ornek-line);
   border-radius: 20px;
-  background: var(--ornek-night-panel);
-  color: var(--ornek-light);
+  background: var(--ornek-tint);
+  color: var(--ornek-ink);
   line-height: 1.65;
   text-align: center;
 }
-#boot-status p { color: var(--ornek-light-muted); margin: 8px 0 0; }
+#boot-status p { color: var(--ornek-muted); margin: 8px 0 0; }
 #boot-status.ornek-boot-error h2 { margin: 0 0 8px; }
 #boot-status.ornek-boot-error button { margin-top: 16px; }
 </style>
@@ -160,7 +160,7 @@ body.ornek-loading > #boot-status,
   <main id="main-content"><header class="top"><div class="topbrand"></div><div class="toptools"></div></header><div id="app"></div><footer class="site-footer" data-ornek-privacy-footer></footer></main>
 <section id="ornek-startup" role="region" aria-label="Örnek сайты жүктелуде" aria-busy="true">
   <div class="ornek-start-bar">
-    <div class="ornek-start-mark"><img src="/assets/ornek-icon.svg" alt="" width="36" height="36"><img src="/assets/ornek-wordmark-dark.svg" alt="Örnek" width="94" height="34"></div>
+    <div class="ornek-start-mark"><img src="/assets/ornek-icon.svg" alt="" width="36" height="36"><img src="/assets/ornek-wordmark.svg" alt="Örnek" width="94" height="34"></div>
   </div>
   <div class="ornek-start-inner">
     <div>
@@ -227,10 +227,10 @@ function loadFullSite() {
     'math-typesetting.css?v=1',
     'settings.css?v=1',
     'landing-guide.css?v=1',
-    'learning-path.css?v=2',
+    'learning-path.css?v=3',
     'exam-interactions.css?v=20261113-exam-interactions-v1',
-    'landing-refresh.css?v=2',
-    'interface-cleanup.css?v=2',
+    'landing-refresh.css?v=3',
+    'interface-cleanup.css?v=3',
   ];
   const startupScripts = [
     'canonical.js',

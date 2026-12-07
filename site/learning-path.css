@@ -45,7 +45,7 @@
 }
 body.public-subject {
   margin: 0;
-  background: var(--ornek-paper);
+  background: var(--ornek-white);
   color: var(--ornek-ink);
   font: 1rem/1.7 "Ornek Golos", sans-serif;
 }
@@ -55,7 +55,8 @@ body.public-subject {
 }
 .public-subject .public-header {
   padding: 16px 0;
-  background: var(--ornek-night);
+  background: var(--ornek-white);
+  border-bottom: 1px solid var(--ornek-line);
 }
 .public-header a {
   display: inline-flex;
@@ -63,7 +64,7 @@ body.public-subject {
   gap: 12px;
   min-height: 44px;
 }
-.public-header a:focus-visible { outline-color: var(--ornek-violet) !important; }
+.public-header a:focus-visible { outline-color: var(--ornek-action) !important; }
 .public-subject main { padding-block: clamp(24px, 5vw, 64px); }
 .public-subject nav {
   display: flex;

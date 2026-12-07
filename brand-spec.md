@@ -2,17 +2,17 @@
 
 Mode: visual overhaul; preserve all application contracts.
 Audience: Kazakhstan students preparing for ҰБТ, on phones and desktops.
-Visual language: dark educational workspace, luminous violet accents, restrained glass surfaces.
+Visual language: white educational workspace, violet actions, and pale violet panels.
 Design dials: variance 6, motion 3, density 6, asset dependence 6, brand fidelity 8.
 
 ## Identity and assets
 - Existing Örnek wordmark: site/assets/ornek-wordmark.svg; light-on-dark adaptation: site/assets/ornek-wordmark-dark.svg.
 - Existing custom subject artwork: subject-art.webp, history-art.webp, profile-math-art.webp, physics-art.webp.
 - Fonts: existing local Onest (headings), Golos (body); Kazakh characters remain covered by the original font assets.
-- Canvas #0c0b12; surfaces #15131f and #1c192a; text #f4f1fc; secondary #b0a8c5; violet #a58aff; mint feedback #70d9b0.
+- Canvas #fff; tinted surfaces #f7f5fc; text #211a31; secondary #625873; violet #5d39b6; correct feedback #15563a on #e5f5eb.
 - Spacing: 4px base, 8/12/16/24/32/48/64 rhythm.
 - Radius: controls 10–12px, panels 20px, hero 24px.
-- Borders: white at 8%, selected violet at 45%; shadows are restrained, glow only on primary focus.
+- Borders: #ddd6ea; selected controls use #eee6fd and a violet border. Use a visible violet focus ring.
 - Motion: 160–240ms ease-out state feedback; reduced-motion respected. No continuous movement in exercises.
 
 ## Protected contracts
